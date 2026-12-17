@@ -1,0 +1,340 @@
+{
+  "descripcion": "Benchmark del corpus ampliado: preguntas de evaluación, no usadas para elegir pesos.",
+  "k": 5,
+  "granularidad": "chunk",
+  "chunking": {
+    "splitter": "RecursiveCharacterTextSplitter",
+    "tokenizer": "cl100k_base",
+    "chunk_size": 600,
+    "chunk_overlap": 80,
+    "min_tokens": 500
+  },
+  "criterio_relevancia": "Un chunk es relevante si contiene información necesaria para responder la pregunta; no alcanza con que mencione el tema o el identificador. Las etiquetas se definieron leyendo los documentos, antes de cualquier búsqueda, y no se ajustan con los resultados.",
+  "preguntas": [
+    {
+      "id": "e01",
+      "tipo": "identificador",
+      "pregunta": "SQLSTATE 55P03",
+      "documentos_fuente": [
+        "postgres-bloqueos-deadlocks.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "postgres-bloqueos-deadlocks.md#0",
+          "evidencia": "SQLSTATE `55P03`"
+        }
+      ]
+    },
+    {
+      "id": "e02",
+      "tipo": "identificador",
+      "pregunta": "¿Para qué se reenvía a 168.63.129.16?",
+      "documentos_fuente": [
+        "dns-privado-azure.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "dns-privado-azure.md#0",
+          "evidencia": "168.63.129.16"
+        }
+      ]
+    },
+    {
+      "id": "e03",
+      "tipo": "identificador",
+      "pregunta": "NotTriggerScaleUp",
+      "documentos_fuente": [
+        "pods-pending-scheduling.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "pods-pending-scheduling.md#1",
+          "evidencia": "El evento `NotTriggerScaleUp`"
+        }
+      ]
+    },
+    {
+      "id": "e04",
+      "tipo": "identificador",
+      "pregunta": "¿Puedo borrar el Secret sh.helm.release.v1 de la revisión pendiente?",
+      "documentos_fuente": [
+        "helm-operacion-en-curso.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "helm-operacion-en-curso.md#0",
+          "evidencia": "sh.helm.release.v1.<release>.v<n>"
+        }
+      ]
+    },
+    {
+      "id": "e05",
+      "tipo": "identificador",
+      "pregunta": "MALLOC_ARENA_MAX=2",
+      "documentos_fuente": [
+        "jvm-memoria-contenedores.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "jvm-memoria-contenedores.md#0",
+          "evidencia": "MALLOC_ARENA_MAX=2"
+        }
+      ]
+    },
+    {
+      "id": "e06",
+      "tipo": "identificador",
+      "pregunta": "pg_drop_replication_slot con un slot inactivo",
+      "documentos_fuente": [
+        "postgres-replicacion-retrasada.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "postgres-replicacion-retrasada.md#0",
+          "evidencia": "pg_drop_replication_slot('<nombre>')"
+        }
+      ]
+    },
+    {
+      "id": "e07",
+      "tipo": "parafrasis",
+      "pregunta": "Un programa en Java muere de golpe sin dejar rastro en los registros aunque le sobraba espacio administrado",
+      "documentos_fuente": [
+        "jvm-memoria-contenedores.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "jvm-memoria-contenedores.md#0",
+          "evidencia": "puede morir así con el heap a la mitad"
+        }
+      ]
+    },
+    {
+      "id": "e08",
+      "tipo": "parafrasis",
+      "pregunta": "Cientos de instancias arrancan juntas y, al pedir sus contraseñas, la bóveda las rechaza por exceso de pedidos",
+      "documentos_fuente": [
+        "keyvault-throttling.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "keyvault-throttling.md#0",
+          "evidencia": "Cachear los secretos en memoria"
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "tipo": "parafrasis",
+      "pregunta": "Alguien tocó un recurso a mano en la consola y ahora la herramienta de infraestructura quiere deshacer el cambio",
+      "documentos_fuente": [
+        "terraform-drift-e-importacion.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "terraform-drift-e-importacion.md#0",
+          "evidencia": "Hay drift cuando un recurso real cambió"
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "tipo": "parafrasis",
+      "pregunta": "Una automatización dejó de poder autenticarse de un día para otro y nadie modificó nada",
+      "documentos_fuente": [
+        "service-principal-vencido.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "service-principal-vencido.md#0",
+          "evidencia": "en una automatización que no cambió"
+        }
+      ]
+    },
+    {
+      "id": "e11",
+      "tipo": "parafrasis",
+      "pregunta": "El nombre de la cuenta se traduce a una dirección de internet en lugar de una de nuestra red interna",
+      "documentos_fuente": [
+        "dns-privado-azure.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "dns-privado-azure.md#0",
+          "evidencia": "devuelve una dirección IP pública"
+        }
+      ]
+    },
+    {
+      "id": "e12",
+      "tipo": "parafrasis",
+      "pregunta": "Un servidor del clúster se queda casi sin espacio y empieza a expulsar cargas de trabajo",
+      "documentos_fuente": [
+        "nodo-disk-pressure.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "nodo-disk-pressure.md#0",
+          "evidencia": "desaloja pods empezando por"
+        }
+      ]
+    },
+    {
+      "id": "e13",
+      "tipo": "parafrasis",
+      "pregunta": "Las consultas hacen fila detrás de una operación que nunca termina",
+      "documentos_fuente": [
+        "postgres-bloqueos-deadlocks.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "postgres-bloqueos-deadlocks.md#0",
+          "evidencia": "Identificar la raíz de la cadena"
+        }
+      ]
+    },
+    {
+      "id": "e14",
+      "tipo": "multi_documento",
+      "pregunta": "La base rechaza clientes nuevos. ¿Cómo encuentro las conexiones ociosas en PostgreSQL y en MySQL?",
+      "documentos_fuente": [
+        "postgres-conexiones-agotadas.md",
+        "mysql-conexiones-agotadas.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "postgres-conexiones-agotadas.md#0",
+          "evidencia": "**Buscar conexiones ociosas.**"
+        },
+        {
+          "chunk_id": "mysql-conexiones-agotadas.md#0",
+          "evidencia": "SHOW FULL PROCESSLIST;"
+        }
+      ]
+    },
+    {
+      "id": "e15",
+      "tipo": "multi_documento",
+      "pregunta": "Recibo 429 en tres lugares: Azure Resource Manager, Key Vault y el registro de contenedores. ¿Qué hago en cada caso?",
+      "documentos_fuente": [
+        "azure-api-throttling.md",
+        "keyvault-throttling.md",
+        "acr-limite-y-retencion.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "azure-api-throttling.md#0",
+          "evidencia": "**Respetar `Retry-After`.**"
+        },
+        {
+          "chunk_id": "keyvault-throttling.md#0",
+          "evidencia": "ante un 429"
+        },
+        {
+          "chunk_id": "acr-limite-y-retencion.md#0",
+          "evidencia": "429 TOOMANYREQUESTS"
+        }
+      ]
+    },
+    {
+      "id": "e16",
+      "tipo": "multi_documento",
+      "pregunta": "Un contenedor Java terminó con exit code 137. ¿Qué significa con OOMKilled y cómo mido la memoria que no es heap?",
+      "documentos_fuente": [
+        "k8s-crashloopbackoff.md",
+        "jvm-memoria-contenedores.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "k8s-crashloopbackoff.md#0",
+          "evidencia": "### OOMKilled (exit code 137)"
+        },
+        {
+          "chunk_id": "jvm-memoria-contenedores.md#0",
+          "evidencia": "jcmd 1 VM.native_memory summary"
+        }
+      ]
+    },
+    {
+      "id": "e17",
+      "tipo": "multi_documento",
+      "pregunta": "Key Vault responde 403 ForbiddenByFirewall con los roles correctos. ¿Qué significa y cómo compruebo si el tráfico usa el endpoint privado?",
+      "documentos_fuente": [
+        "keyvault-acceso-denegado.md",
+        "dns-privado-azure.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "keyvault-acceso-denegado.md#0",
+          "evidencia": "`ForbiddenByFirewall`, que no se resuelve con roles"
+        },
+        {
+          "chunk_id": "dns-privado-azure.md#0",
+          "evidencia": "**Seguir la cadena de CNAME.**"
+        }
+      ]
+    },
+    {
+      "id": "e18",
+      "tipo": "multi_documento",
+      "pregunta": "i/o timeout hacia un dominio externo: ¿cómo distingo una falla de CoreDNS de un agotamiento de puertos de salida?",
+      "documentos_fuente": [
+        "dns-coredns-fallas.md",
+        "snat-puertos-agotados.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "dns-coredns-fallas.md#0",
+          "evidencia": "**Probar desde un pod de diagnóstico.**"
+        },
+        {
+          "chunk_id": "snat-puertos-agotados.md#0",
+          "evidencia": "Descartar antes un problema de DNS"
+        }
+      ]
+    },
+    {
+      "id": "e19",
+      "tipo": "multi_documento",
+      "pregunta": "¿Cómo recupero una versión anterior del estado de Terraform y qué hago si además quedó bloqueado por una ejecución cancelada?",
+      "documentos_fuente": [
+        "terraform-drift-e-importacion.md",
+        "terraform-state-lock.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "terraform-drift-e-importacion.md#1",
+          "evidencia": "**Listar las versiones del blob**"
+        },
+        {
+          "chunk_id": "terraform-state-lock.md#0",
+          "evidencia": "## Liberar un bloqueo huérfano"
+        }
+      ]
+    },
+    {
+      "id": "e20",
+      "tipo": "multi_documento",
+      "pregunta": "Tras un despliegue, las réplicas quedan READY 0/1 y un servicio crítico está caído: ¿cómo lo diagnostico, qué severidad es y cómo vuelvo atrás?",
+      "documentos_fuente": [
+        "aks-readiness-probe.md",
+        "incident-triage.txt",
+        "rollback-despliegues.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "aks-readiness-probe.md#0",
+          "evidencia": "## Diagnóstico paso a paso"
+        },
+        {
+          "chunk_id": "incident-triage.txt#0",
+          "evidencia": "SEV1: caída total de un servicio crítico para clientes"
+        },
+        {
+          "chunk_id": "rollback-despliegues.md#0",
+          "evidencia": "kubectl rollout undo deployment/<nombre>"
+        }
+      ]
+    }
+  ]
+}

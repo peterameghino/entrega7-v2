@@ -1,0 +1,1290 @@
+[
+  {
+    "modo": "hibrido",
+    "k": 5,
+    "preguntas": [
+      {
+        "id": "e01",
+        "documentos_fuente": [
+          "postgres-bloqueos-deadlocks.md"
+        ],
+        "relevantes": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "recuperados": [
+          "postgres-bloqueos-deadlocks.md#0",
+          "postgres-replicacion-retrasada.md#0",
+          "storage-throttling-503.md#0",
+          "postgres-conexiones-agotadas.md#0"
+        ],
+        "aciertos": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e02",
+        "documentos_fuente": [
+          "dns-privado-azure.md"
+        ],
+        "relevantes": [
+          "dns-privado-azure.md#0"
+        ],
+        "recuperados": [
+          "terraform-drift-e-importacion.md#0",
+          "dns-privado-azure.md#0",
+          "helm-operacion-en-curso.md#0",
+          "service-principal-vencido.md#0",
+          "terraform-drift-e-importacion.md#1"
+        ],
+        "aciertos": [
+          "dns-privado-azure.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e03",
+        "documentos_fuente": [
+          "pods-pending-scheduling.md"
+        ],
+        "relevantes": [
+          "pods-pending-scheduling.md#1"
+        ],
+        "recuperados": [
+          "pods-pending-scheduling.md#1",
+          "azure-api-throttling.md#0"
+        ],
+        "aciertos": [
+          "pods-pending-scheduling.md#1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e04",
+        "documentos_fuente": [
+          "helm-operacion-en-curso.md"
+        ],
+        "relevantes": [
+          "helm-operacion-en-curso.md#0"
+        ],
+        "recuperados": [
+          "helm-operacion-en-curso.md#0",
+          "rollback-despliegues.md#0",
+          "service-principal-vencido.md#0",
+          "terraform-drift-e-importacion.md#1",
+          "nodo-disk-pressure.md#0"
+        ],
+        "aciertos": [
+          "helm-operacion-en-curso.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e05",
+        "documentos_fuente": [
+          "jvm-memoria-contenedores.md"
+        ],
+        "relevantes": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "recuperados": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "aciertos": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e06",
+        "documentos_fuente": [
+          "postgres-replicacion-retrasada.md"
+        ],
+        "relevantes": [
+          "postgres-replicacion-retrasada.md#0"
+        ],
+        "recuperados": [
+          "postgres-replicacion-retrasada.md#0",
+          "postgres-conexiones-agotadas.md#0",
+          "postgres-bloqueos-deadlocks.md#0",
+          "acr-limite-y-retencion.md#0",
+          "terraform-drift-e-importacion.md#1"
+        ],
+        "aciertos": [
+          "postgres-replicacion-retrasada.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e07",
+        "documentos_fuente": [
+          "jvm-memoria-contenedores.md"
+        ],
+        "relevantes": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "recuperados": [
+          "jvm-memoria-contenedores.md#0",
+          "dns-privado-azure.md#0"
+        ],
+        "aciertos": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e08",
+        "documentos_fuente": [
+          "keyvault-throttling.md"
+        ],
+        "relevantes": [
+          "keyvault-throttling.md#0"
+        ],
+        "recuperados": [
+          "keyvault-throttling.md#0",
+          "service-principal-vencido.md#0",
+          "storage-throttling-503.md#0",
+          "azure-api-throttling.md#0",
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "aciertos": [
+          "keyvault-throttling.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e09",
+        "documentos_fuente": [
+          "terraform-drift-e-importacion.md"
+        ],
+        "relevantes": [
+          "terraform-drift-e-importacion.md#0"
+        ],
+        "recuperados": [
+          "terraform-drift-e-importacion.md#1",
+          "terraform-drift-e-importacion.md#0",
+          "rollback-despliegues.md#0",
+          "helm-operacion-en-curso.md#0",
+          "service-principal-vencido.md#0"
+        ],
+        "aciertos": [
+          "terraform-drift-e-importacion.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e10",
+        "documentos_fuente": [
+          "service-principal-vencido.md"
+        ],
+        "relevantes": [
+          "service-principal-vencido.md#0"
+        ],
+        "recuperados": [
+          "service-principal-vencido.md#0",
+          "terraform-drift-e-importacion.md#0",
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "aciertos": [
+          "service-principal-vencido.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e11",
+        "documentos_fuente": [
+          "dns-privado-azure.md"
+        ],
+        "relevantes": [
+          "dns-privado-azure.md#0"
+        ],
+        "recuperados": [
+          "dns-privado-azure.md#0",
+          "storage-throttling-503.md#0",
+          "snat-puertos-agotados.md#0",
+          "service-principal-vencido.md#0",
+          "mysql-conexiones-agotadas.md#0"
+        ],
+        "aciertos": [
+          "dns-privado-azure.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e12",
+        "documentos_fuente": [
+          "nodo-disk-pressure.md"
+        ],
+        "relevantes": [
+          "nodo-disk-pressure.md#0"
+        ],
+        "recuperados": [
+          "jvm-memoria-contenedores.md#0",
+          "storage-throttling-503.md#0",
+          "aks-readiness-probe.md#0",
+          "acr-limite-y-retencion.md#0",
+          "nodo-disk-pressure.md#0"
+        ],
+        "aciertos": [
+          "nodo-disk-pressure.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e13",
+        "documentos_fuente": [
+          "postgres-bloqueos-deadlocks.md"
+        ],
+        "relevantes": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "recuperados": [
+          "postgres-bloqueos-deadlocks.md#0",
+          "postgres-replicacion-retrasada.md#0",
+          "dns-coredns-fallas.md#0",
+          "mysql-conexiones-agotadas.md#0",
+          "terraform-state-lock.md#0"
+        ],
+        "aciertos": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e14",
+        "documentos_fuente": [
+          "postgres-conexiones-agotadas.md",
+          "mysql-conexiones-agotadas.md"
+        ],
+        "relevantes": [
+          "postgres-conexiones-agotadas.md#0",
+          "mysql-conexiones-agotadas.md#0"
+        ],
+        "recuperados": [
+          "mysql-conexiones-agotadas.md#0",
+          "postgres-conexiones-agotadas.md#0",
+          "postgres-bloqueos-deadlocks.md#0",
+          "postgres-replicacion-retrasada.md#0",
+          "terraform-drift-e-importacion.md#1"
+        ],
+        "aciertos": [
+          "mysql-conexiones-agotadas.md#0",
+          "postgres-conexiones-agotadas.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e15",
+        "documentos_fuente": [
+          "azure-api-throttling.md",
+          "keyvault-throttling.md",
+          "acr-limite-y-retencion.md"
+        ],
+        "relevantes": [
+          "azure-api-throttling.md#0",
+          "keyvault-throttling.md#0",
+          "acr-limite-y-retencion.md#0"
+        ],
+        "recuperados": [
+          "storage-throttling-503.md#0",
+          "keyvault-acceso-denegado.md#0",
+          "keyvault-throttling.md#0",
+          "acr-limite-y-retencion.md#0",
+          "aks-imagepullbackoff.md#0"
+        ],
+        "aciertos": [
+          "acr-limite-y-retencion.md#0",
+          "keyvault-throttling.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      {
+        "id": "e16",
+        "documentos_fuente": [
+          "k8s-crashloopbackoff.md",
+          "jvm-memoria-contenedores.md"
+        ],
+        "relevantes": [
+          "k8s-crashloopbackoff.md#0",
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "recuperados": [
+          "jvm-memoria-contenedores.md#0",
+          "k8s-crashloopbackoff.md#0",
+          "pods-pending-scheduling.md#0",
+          "nodo-disk-pressure.md#0",
+          "aks-imagepullbackoff.md#0"
+        ],
+        "aciertos": [
+          "jvm-memoria-contenedores.md#0",
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e17",
+        "documentos_fuente": [
+          "keyvault-acceso-denegado.md",
+          "dns-privado-azure.md"
+        ],
+        "relevantes": [
+          "keyvault-acceso-denegado.md#0",
+          "dns-privado-azure.md#0"
+        ],
+        "recuperados": [
+          "keyvault-acceso-denegado.md#0",
+          "dns-privado-azure.md#0",
+          "keyvault-throttling.md#0",
+          "service-principal-vencido.md#0",
+          "tls-certificados-expirados.md#0"
+        ],
+        "aciertos": [
+          "dns-privado-azure.md#0",
+          "keyvault-acceso-denegado.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e18",
+        "documentos_fuente": [
+          "dns-coredns-fallas.md",
+          "snat-puertos-agotados.md"
+        ],
+        "relevantes": [
+          "dns-coredns-fallas.md#0",
+          "snat-puertos-agotados.md#0"
+        ],
+        "recuperados": [
+          "dns-coredns-fallas.md#0",
+          "snat-puertos-agotados.md#0",
+          "dns-privado-azure.md#0",
+          "aks-readiness-probe.md#0",
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "aciertos": [
+          "dns-coredns-fallas.md#0",
+          "snat-puertos-agotados.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e19",
+        "documentos_fuente": [
+          "terraform-drift-e-importacion.md",
+          "terraform-state-lock.md"
+        ],
+        "relevantes": [
+          "terraform-drift-e-importacion.md#1",
+          "terraform-state-lock.md#0"
+        ],
+        "recuperados": [
+          "terraform-state-lock.md#0",
+          "terraform-drift-e-importacion.md#1",
+          "terraform-drift-e-importacion.md#0",
+          "helm-operacion-en-curso.md#0",
+          "rollback-despliegues.md#0"
+        ],
+        "aciertos": [
+          "terraform-drift-e-importacion.md#1",
+          "terraform-state-lock.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e20",
+        "documentos_fuente": [
+          "aks-readiness-probe.md",
+          "incident-triage.txt",
+          "rollback-despliegues.md"
+        ],
+        "relevantes": [
+          "aks-readiness-probe.md#0",
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0"
+        ],
+        "recuperados": [
+          "rollback-despliegues.md#0",
+          "aks-readiness-probe.md#0",
+          "incident-triage.txt#0",
+          "pods-pending-scheduling.md#1",
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "aciertos": [
+          "aks-readiness-probe.md#0",
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0"
+        ],
+        "precision": 0.6,
+        "recall": 1.0
+      }
+    ],
+    "precision_media": 0.28,
+    "recall_medio": 0.9833333333333334
+  },
+  {
+    "modo": "semantico",
+    "k": 5,
+    "preguntas": [
+      {
+        "id": "e01",
+        "documentos_fuente": [
+          "postgres-bloqueos-deadlocks.md"
+        ],
+        "relevantes": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "recuperados": [
+          "postgres-bloqueos-deadlocks.md#0",
+          "postgres-replicacion-retrasada.md#0",
+          "storage-throttling-503.md#0",
+          "postgres-conexiones-agotadas.md#0"
+        ],
+        "aciertos": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e02",
+        "documentos_fuente": [
+          "dns-privado-azure.md"
+        ],
+        "relevantes": [
+          "dns-privado-azure.md#0"
+        ],
+        "recuperados": [
+          "terraform-drift-e-importacion.md#0",
+          "helm-operacion-en-curso.md#0",
+          "service-principal-vencido.md#0",
+          "terraform-drift-e-importacion.md#1",
+          "postgres-replicacion-retrasada.md#0"
+        ],
+        "aciertos": [],
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "id": "e03",
+        "documentos_fuente": [
+          "pods-pending-scheduling.md"
+        ],
+        "relevantes": [
+          "pods-pending-scheduling.md#1"
+        ],
+        "recuperados": [
+          "pods-pending-scheduling.md#1",
+          "azure-api-throttling.md#0"
+        ],
+        "aciertos": [
+          "pods-pending-scheduling.md#1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e04",
+        "documentos_fuente": [
+          "helm-operacion-en-curso.md"
+        ],
+        "relevantes": [
+          "helm-operacion-en-curso.md#0"
+        ],
+        "recuperados": [
+          "helm-operacion-en-curso.md#0",
+          "service-principal-vencido.md#0",
+          "terraform-drift-e-importacion.md#1",
+          "keyvault-throttling.md#0",
+          "keyvault-acceso-denegado.md#0"
+        ],
+        "aciertos": [
+          "helm-operacion-en-curso.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e05",
+        "documentos_fuente": [
+          "jvm-memoria-contenedores.md"
+        ],
+        "relevantes": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "recuperados": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "aciertos": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e06",
+        "documentos_fuente": [
+          "postgres-replicacion-retrasada.md"
+        ],
+        "relevantes": [
+          "postgres-replicacion-retrasada.md#0"
+        ],
+        "recuperados": [
+          "postgres-replicacion-retrasada.md#0",
+          "postgres-bloqueos-deadlocks.md#0",
+          "postgres-conexiones-agotadas.md#0",
+          "acr-limite-y-retencion.md#0",
+          "terraform-drift-e-importacion.md#1"
+        ],
+        "aciertos": [
+          "postgres-replicacion-retrasada.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e07",
+        "documentos_fuente": [
+          "jvm-memoria-contenedores.md"
+        ],
+        "relevantes": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "recuperados": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "aciertos": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e08",
+        "documentos_fuente": [
+          "keyvault-throttling.md"
+        ],
+        "relevantes": [
+          "keyvault-throttling.md#0"
+        ],
+        "recuperados": [
+          "keyvault-throttling.md#0",
+          "service-principal-vencido.md#0",
+          "storage-throttling-503.md#0",
+          "azure-api-throttling.md#0",
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "aciertos": [
+          "keyvault-throttling.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e09",
+        "documentos_fuente": [
+          "terraform-drift-e-importacion.md"
+        ],
+        "relevantes": [
+          "terraform-drift-e-importacion.md#0"
+        ],
+        "recuperados": [
+          "terraform-drift-e-importacion.md#1",
+          "terraform-state-lock.md#0",
+          "terraform-drift-e-importacion.md#0",
+          "helm-operacion-en-curso.md#0",
+          "rollback-despliegues.md#0"
+        ],
+        "aciertos": [
+          "terraform-drift-e-importacion.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e10",
+        "documentos_fuente": [
+          "service-principal-vencido.md"
+        ],
+        "relevantes": [
+          "service-principal-vencido.md#0"
+        ],
+        "recuperados": [
+          "service-principal-vencido.md#0"
+        ],
+        "aciertos": [
+          "service-principal-vencido.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e11",
+        "documentos_fuente": [
+          "dns-privado-azure.md"
+        ],
+        "relevantes": [
+          "dns-privado-azure.md#0"
+        ],
+        "recuperados": [
+          "dns-privado-azure.md#0"
+        ],
+        "aciertos": [
+          "dns-privado-azure.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e12",
+        "documentos_fuente": [
+          "nodo-disk-pressure.md"
+        ],
+        "relevantes": [
+          "nodo-disk-pressure.md#0"
+        ],
+        "recuperados": [
+          "storage-throttling-503.md#0",
+          "acr-limite-y-retencion.md#0",
+          "nodo-disk-pressure.md#0",
+          "pods-pending-scheduling.md#1",
+          "snat-puertos-agotados.md#0"
+        ],
+        "aciertos": [
+          "nodo-disk-pressure.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e13",
+        "documentos_fuente": [
+          "postgres-bloqueos-deadlocks.md"
+        ],
+        "relevantes": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "recuperados": [
+          "postgres-bloqueos-deadlocks.md#0",
+          "postgres-replicacion-retrasada.md#0",
+          "mysql-conexiones-agotadas.md#0",
+          "postgres-conexiones-agotadas.md#0"
+        ],
+        "aciertos": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e14",
+        "documentos_fuente": [
+          "postgres-conexiones-agotadas.md",
+          "mysql-conexiones-agotadas.md"
+        ],
+        "relevantes": [
+          "postgres-conexiones-agotadas.md#0",
+          "mysql-conexiones-agotadas.md#0"
+        ],
+        "recuperados": [
+          "mysql-conexiones-agotadas.md#0",
+          "postgres-conexiones-agotadas.md#0",
+          "postgres-bloqueos-deadlocks.md#0",
+          "postgres-replicacion-retrasada.md#0",
+          "snat-puertos-agotados.md#0"
+        ],
+        "aciertos": [
+          "mysql-conexiones-agotadas.md#0",
+          "postgres-conexiones-agotadas.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e15",
+        "documentos_fuente": [
+          "azure-api-throttling.md",
+          "keyvault-throttling.md",
+          "acr-limite-y-retencion.md"
+        ],
+        "relevantes": [
+          "azure-api-throttling.md#0",
+          "keyvault-throttling.md#0",
+          "acr-limite-y-retencion.md#0"
+        ],
+        "recuperados": [
+          "storage-throttling-503.md#0",
+          "keyvault-acceso-denegado.md#0",
+          "keyvault-throttling.md#0",
+          "acr-limite-y-retencion.md#0",
+          "terraform-drift-e-importacion.md#1"
+        ],
+        "aciertos": [
+          "acr-limite-y-retencion.md#0",
+          "keyvault-throttling.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      {
+        "id": "e16",
+        "documentos_fuente": [
+          "k8s-crashloopbackoff.md",
+          "jvm-memoria-contenedores.md"
+        ],
+        "relevantes": [
+          "k8s-crashloopbackoff.md#0",
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "recuperados": [
+          "jvm-memoria-contenedores.md#0",
+          "k8s-crashloopbackoff.md#0",
+          "nodo-disk-pressure.md#0",
+          "pods-pending-scheduling.md#0",
+          "aks-imagepullbackoff.md#0"
+        ],
+        "aciertos": [
+          "jvm-memoria-contenedores.md#0",
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e17",
+        "documentos_fuente": [
+          "keyvault-acceso-denegado.md",
+          "dns-privado-azure.md"
+        ],
+        "relevantes": [
+          "keyvault-acceso-denegado.md#0",
+          "dns-privado-azure.md#0"
+        ],
+        "recuperados": [
+          "keyvault-acceso-denegado.md#0",
+          "keyvault-throttling.md#0",
+          "service-principal-vencido.md#0",
+          "dns-privado-azure.md#0",
+          "helm-operacion-en-curso.md#0"
+        ],
+        "aciertos": [
+          "dns-privado-azure.md#0",
+          "keyvault-acceso-denegado.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e18",
+        "documentos_fuente": [
+          "dns-coredns-fallas.md",
+          "snat-puertos-agotados.md"
+        ],
+        "relevantes": [
+          "dns-coredns-fallas.md#0",
+          "snat-puertos-agotados.md#0"
+        ],
+        "recuperados": [
+          "dns-coredns-fallas.md#0",
+          "snat-puertos-agotados.md#0",
+          "aks-readiness-probe.md#0",
+          "dns-privado-azure.md#0",
+          "pods-pending-scheduling.md#1"
+        ],
+        "aciertos": [
+          "dns-coredns-fallas.md#0",
+          "snat-puertos-agotados.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e19",
+        "documentos_fuente": [
+          "terraform-drift-e-importacion.md",
+          "terraform-state-lock.md"
+        ],
+        "relevantes": [
+          "terraform-drift-e-importacion.md#1",
+          "terraform-state-lock.md#0"
+        ],
+        "recuperados": [
+          "terraform-drift-e-importacion.md#1",
+          "terraform-state-lock.md#0",
+          "terraform-drift-e-importacion.md#0",
+          "helm-operacion-en-curso.md#0",
+          "rollback-despliegues.md#0"
+        ],
+        "aciertos": [
+          "terraform-drift-e-importacion.md#1",
+          "terraform-state-lock.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e20",
+        "documentos_fuente": [
+          "aks-readiness-probe.md",
+          "incident-triage.txt",
+          "rollback-despliegues.md"
+        ],
+        "relevantes": [
+          "aks-readiness-probe.md#0",
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0"
+        ],
+        "recuperados": [
+          "rollback-despliegues.md#0",
+          "pods-pending-scheduling.md#1",
+          "aks-readiness-probe.md#0",
+          "incident-triage.txt#0",
+          "postgres-replicacion-retrasada.md#0"
+        ],
+        "aciertos": [
+          "aks-readiness-probe.md#0",
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0"
+        ],
+        "precision": 0.6,
+        "recall": 1.0
+      }
+    ],
+    "precision_media": 0.27,
+    "recall_medio": 0.9333333333333333
+  },
+  {
+    "modo": "lexico",
+    "k": 5,
+    "preguntas": [
+      {
+        "id": "e01",
+        "documentos_fuente": [
+          "postgres-bloqueos-deadlocks.md"
+        ],
+        "relevantes": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "recuperados": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "aciertos": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e02",
+        "documentos_fuente": [
+          "dns-privado-azure.md"
+        ],
+        "relevantes": [
+          "dns-privado-azure.md#0"
+        ],
+        "recuperados": [
+          "dns-privado-azure.md#0"
+        ],
+        "aciertos": [
+          "dns-privado-azure.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e03",
+        "documentos_fuente": [
+          "pods-pending-scheduling.md"
+        ],
+        "relevantes": [
+          "pods-pending-scheduling.md#1"
+        ],
+        "recuperados": [
+          "pods-pending-scheduling.md#1"
+        ],
+        "aciertos": [
+          "pods-pending-scheduling.md#1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e04",
+        "documentos_fuente": [
+          "helm-operacion-en-curso.md"
+        ],
+        "relevantes": [
+          "helm-operacion-en-curso.md#0"
+        ],
+        "recuperados": [
+          "helm-operacion-en-curso.md#0",
+          "rollback-despliegues.md#0",
+          "nodo-disk-pressure.md#0"
+        ],
+        "aciertos": [
+          "helm-operacion-en-curso.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e05",
+        "documentos_fuente": [
+          "jvm-memoria-contenedores.md"
+        ],
+        "relevantes": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "recuperados": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "aciertos": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e06",
+        "documentos_fuente": [
+          "postgres-replicacion-retrasada.md"
+        ],
+        "relevantes": [
+          "postgres-replicacion-retrasada.md#0"
+        ],
+        "recuperados": [
+          "postgres-replicacion-retrasada.md#0",
+          "postgres-conexiones-agotadas.md#0"
+        ],
+        "aciertos": [
+          "postgres-replicacion-retrasada.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e07",
+        "documentos_fuente": [
+          "jvm-memoria-contenedores.md"
+        ],
+        "relevantes": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "recuperados": [
+          "jvm-memoria-contenedores.md#0",
+          "dns-privado-azure.md#0"
+        ],
+        "aciertos": [
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e08",
+        "documentos_fuente": [
+          "keyvault-throttling.md"
+        ],
+        "relevantes": [
+          "keyvault-throttling.md#0"
+        ],
+        "recuperados": [],
+        "aciertos": [],
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "id": "e09",
+        "documentos_fuente": [
+          "terraform-drift-e-importacion.md"
+        ],
+        "relevantes": [
+          "terraform-drift-e-importacion.md#0"
+        ],
+        "recuperados": [
+          "terraform-drift-e-importacion.md#1",
+          "terraform-drift-e-importacion.md#0",
+          "rollback-despliegues.md#0",
+          "helm-operacion-en-curso.md#0",
+          "service-principal-vencido.md#0"
+        ],
+        "aciertos": [
+          "terraform-drift-e-importacion.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e10",
+        "documentos_fuente": [
+          "service-principal-vencido.md"
+        ],
+        "relevantes": [
+          "service-principal-vencido.md#0"
+        ],
+        "recuperados": [
+          "terraform-drift-e-importacion.md#0",
+          "postgres-bloqueos-deadlocks.md#0",
+          "service-principal-vencido.md#0"
+        ],
+        "aciertos": [
+          "service-principal-vencido.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e11",
+        "documentos_fuente": [
+          "dns-privado-azure.md"
+        ],
+        "relevantes": [
+          "dns-privado-azure.md#0"
+        ],
+        "recuperados": [
+          "dns-privado-azure.md#0",
+          "storage-throttling-503.md#0",
+          "snat-puertos-agotados.md#0",
+          "service-principal-vencido.md#0",
+          "mysql-conexiones-agotadas.md#0"
+        ],
+        "aciertos": [
+          "dns-privado-azure.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e12",
+        "documentos_fuente": [
+          "nodo-disk-pressure.md"
+        ],
+        "relevantes": [
+          "nodo-disk-pressure.md#0"
+        ],
+        "recuperados": [
+          "aks-readiness-probe.md#0",
+          "jvm-memoria-contenedores.md#0",
+          "service-principal-vencido.md#0",
+          "dns-privado-azure.md#0",
+          "postgres-replicacion-retrasada.md#0"
+        ],
+        "aciertos": [],
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      {
+        "id": "e13",
+        "documentos_fuente": [
+          "postgres-bloqueos-deadlocks.md"
+        ],
+        "relevantes": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "recuperados": [
+          "postgres-bloqueos-deadlocks.md#0",
+          "dns-coredns-fallas.md#0",
+          "terraform-state-lock.md#0",
+          "postgres-replicacion-retrasada.md#0",
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "aciertos": [
+          "postgres-bloqueos-deadlocks.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "e14",
+        "documentos_fuente": [
+          "postgres-conexiones-agotadas.md",
+          "mysql-conexiones-agotadas.md"
+        ],
+        "relevantes": [
+          "postgres-conexiones-agotadas.md#0",
+          "mysql-conexiones-agotadas.md#0"
+        ],
+        "recuperados": [
+          "postgres-conexiones-agotadas.md#0",
+          "mysql-conexiones-agotadas.md#0",
+          "postgres-bloqueos-deadlocks.md#0",
+          "terraform-drift-e-importacion.md#1",
+          "postgres-replicacion-retrasada.md#0"
+        ],
+        "aciertos": [
+          "mysql-conexiones-agotadas.md#0",
+          "postgres-conexiones-agotadas.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e15",
+        "documentos_fuente": [
+          "azure-api-throttling.md",
+          "keyvault-throttling.md",
+          "acr-limite-y-retencion.md"
+        ],
+        "relevantes": [
+          "azure-api-throttling.md#0",
+          "keyvault-throttling.md#0",
+          "acr-limite-y-retencion.md#0"
+        ],
+        "recuperados": [
+          "storage-throttling-503.md#0",
+          "keyvault-throttling.md#0",
+          "keyvault-acceso-denegado.md#0",
+          "cicd-pipeline-failures.md#0",
+          "azure-api-throttling.md#0"
+        ],
+        "aciertos": [
+          "azure-api-throttling.md#0",
+          "keyvault-throttling.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 0.6666666666666666
+      },
+      {
+        "id": "e16",
+        "documentos_fuente": [
+          "k8s-crashloopbackoff.md",
+          "jvm-memoria-contenedores.md"
+        ],
+        "relevantes": [
+          "k8s-crashloopbackoff.md#0",
+          "jvm-memoria-contenedores.md#0"
+        ],
+        "recuperados": [
+          "jvm-memoria-contenedores.md#0",
+          "k8s-crashloopbackoff.md#0",
+          "pods-pending-scheduling.md#0"
+        ],
+        "aciertos": [
+          "jvm-memoria-contenedores.md#0",
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e17",
+        "documentos_fuente": [
+          "keyvault-acceso-denegado.md",
+          "dns-privado-azure.md"
+        ],
+        "relevantes": [
+          "keyvault-acceso-denegado.md#0",
+          "dns-privado-azure.md#0"
+        ],
+        "recuperados": [
+          "dns-privado-azure.md#0",
+          "keyvault-acceso-denegado.md#0",
+          "keyvault-throttling.md#0",
+          "aks-readiness-probe.md#0",
+          "service-principal-vencido.md#0"
+        ],
+        "aciertos": [
+          "dns-privado-azure.md#0",
+          "keyvault-acceso-denegado.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e18",
+        "documentos_fuente": [
+          "dns-coredns-fallas.md",
+          "snat-puertos-agotados.md"
+        ],
+        "relevantes": [
+          "dns-coredns-fallas.md#0",
+          "snat-puertos-agotados.md#0"
+        ],
+        "recuperados": [
+          "snat-puertos-agotados.md#0",
+          "dns-coredns-fallas.md#0",
+          "dns-privado-azure.md#0",
+          "aks-imagepullbackoff.md#0",
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "aciertos": [
+          "dns-coredns-fallas.md#0",
+          "snat-puertos-agotados.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e19",
+        "documentos_fuente": [
+          "terraform-drift-e-importacion.md",
+          "terraform-state-lock.md"
+        ],
+        "relevantes": [
+          "terraform-drift-e-importacion.md#1",
+          "terraform-state-lock.md#0"
+        ],
+        "recuperados": [
+          "terraform-state-lock.md#0",
+          "cicd-pipeline-failures.md#0",
+          "terraform-drift-e-importacion.md#1",
+          "helm-operacion-en-curso.md#0",
+          "terraform-drift-e-importacion.md#0"
+        ],
+        "aciertos": [
+          "terraform-drift-e-importacion.md#1",
+          "terraform-state-lock.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "e20",
+        "documentos_fuente": [
+          "aks-readiness-probe.md",
+          "incident-triage.txt",
+          "rollback-despliegues.md"
+        ],
+        "relevantes": [
+          "aks-readiness-probe.md#0",
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0"
+        ],
+        "recuperados": [
+          "tls-certificados-expirados.md#0",
+          "aks-readiness-probe.md#0",
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0",
+          "dns-coredns-fallas.md#0"
+        ],
+        "aciertos": [
+          "aks-readiness-probe.md#0",
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0"
+        ],
+        "precision": 0.6,
+        "recall": 1.0
+      }
+    ],
+    "precision_media": 0.26,
+    "recall_medio": 0.8833333333333334
+  }
+]

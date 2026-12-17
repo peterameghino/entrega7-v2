@@ -1,0 +1,92 @@
+{
+  "job_id": "8069d25fe2444139bb43174041ee0ada",
+  "estado": "DONE",
+  "creado_en": "2026-12-02T20:50:08.267Z",
+  "actualizado_en": "2026-12-02T20:51:23.480Z",
+  "solicitud": {
+    "pregunta": "Investigá el incidente INC-1042 hasta la causa raíz y proponé los pasos a seguir, con referencias.",
+    "accion": null,
+    "incidente": null
+  },
+  "worker": null,
+  "resultado": {
+    "respuesta": "No hay evidencia suficiente para dar un diagnóstico validado de esta consulta.\n\nMotivo: el supervisor cerró la consulta sin un diagnóstico aprobado.\nEvidencia reunida: INC-1042, INC-1038, aks-readiness-probe.md#0, dns-coredns-fallas.md#0, aks-imagepullbackoff.md#0, keyvault-acceso-denegado.md#0, terraform-state-lock.md#0. Puede consultarse, pero no alcanzó para un diagnóstico aprobado.\n\nQué falta:\n- validación: hipótesis 2: «El endpoint /health/ready devuelve 503 mientras config-sync no arranca, lo que i» afirma una causa como hecho; redactarla como probable",
+    "diagnostico": {
+      "tipo": "evidencia_insuficiente",
+      "causa": "cierre_del_supervisor",
+      "motivo": "el supervisor cerró la consulta sin un diagnóstico aprobado (El analista ha alcanzado el máximo de intentos (3/3) sin lograr un diagnóstico validado. Las hipótesis han sido rechazadas repetidamente por afirmar causas como hechos en lugar de expresarlas como probabilidades, y la evidencia recopilada (2 incidentes y 5 fragmentos de runbooks) no es suficiente para soportar un análisis concluyente de la causa raíz sin correcciones fundamentales en la redacció",
+      "fuentes": [],
+      "incidentes": [
+        "INC-1042",
+        "INC-1038"
+      ],
+      "investigacion_version": 1,
+      "diagnostico_version": 3,
+      "seleccion_por_defecto": false
+    },
+    "riesgo": {
+      "politica": "riesgo-v1",
+      "regla": "R1",
+      "nivel": "ninguno",
+      "requiere_aprobacion": false,
+      "motivo": "consulta de solo lectura: no pide acciones",
+      "propuesta": null
+    },
+    "accion": {
+      "estado": "no_solicitada",
+      "motivo": "consulta de solo lectura: no pide acciones"
+    }
+  },
+  "aprobacion": null,
+  "decision": null,
+  "error": null,
+  "esperando_desde": null,
+  "metricas": {
+    "espera_en_cola_ms": 3.0,
+    "ejecucion_ms": 75209.0,
+    "espera_aprobacion_ms": null,
+    "espera_reanudacion_ms": null,
+    "total_ms": 75213.0,
+    "llamadas_llm": 16,
+    "tokens_entrada": 83849,
+    "tokens_salida": 7041,
+    "costo_estimado_usd": 0.119054,
+    "segmentos": [
+      {
+        "fase": "ejecucion",
+        "worker": "e55284962432-1-376e62",
+        "inicio": "2026-12-02T20:50:08.270Z",
+        "fin": "2026-12-02T20:51:23.479Z",
+        "duracion_ms": 75209.0,
+        "trace_id": "7e12d6c87d7b162791f4a01781345a0d",
+        "llamadas_llm": 16,
+        "llamadas_por_agente": {
+          "supervisor": 5,
+          "investigador": 4,
+          "analista": 7
+        },
+        "errores_llm": 0,
+        "tokens_entrada": 83849,
+        "tokens_salida": 7041,
+        "costo_estimado_usd": 0.119054
+      }
+    ]
+  },
+  "transiciones": [
+    {
+      "estado": "PENDING",
+      "en": "2026-12-02T20:50:08.267Z",
+      "detalle": null
+    },
+    {
+      "estado": "RUNNING",
+      "en": "2026-12-02T20:50:08.269Z",
+      "detalle": "e55284962432-1-376e62"
+    },
+    {
+      "estado": "DONE",
+      "en": "2026-12-02T20:51:23.480Z",
+      "detalle": "no_solicitada"
+    }
+  ]
+}

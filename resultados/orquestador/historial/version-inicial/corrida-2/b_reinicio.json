@@ -1,0 +1,98 @@
+{
+  "ejecucion": {
+    "pid": 43756,
+    "huella_codigo": "83b62a09fe324275",
+    "proveedor": "simulado",
+    "modelo": "simulado"
+  },
+  "thread_id": "verif6-1",
+  "existe": true,
+  "checkpoint": "1f1ee585-959e-6ffa-8007-c0856276004e",
+  "pendiente": [],
+  "esquema": 1,
+  "mensajes": [
+    {
+      "rol": "human",
+      "autor": null,
+      "texto": "Investigá el incidente INC-1042 hasta la causa raíz y proponé los pasos a seguir, con referencias."
+    },
+    {
+      "rol": "ai",
+      "autor": "sintetizador",
+      "texto": "Las 3 réplicas de checkout-api no alcanzan estado READY porque su readiness probe falla con 503 [INC-1042], causado probablemente porque config-sync no puede leer secretos del vault kv-checkout-demo tras cambiar a RBAC el 2026-11-28, quedando con solo rol Reader en lugar de \"Key Vault Secrets User\" [INC-1038] [keyvault-acceso-denegado.md#0]. La primera acción es asignar el rol \"Key Vault Secrets User\" a la identidad administrada de config-sync, esperar a que se propague (algunos minutos), y validar que el Service recupere endpoints y las réplicas muestren READY 1/1 [keyvault-acceso-denegado.md#0] [aks-readiness-probe.md#0].\n\n## Hechos\n- «Las 3 réplicas de checkout-api están en Running pero READY 0/1» [INC-1042]\n- «Readiness probe failed: HTTP probe failed with statuscode: 503» [INC-1042]\n- «/health/ready devuelve 503 porque la dependencia config-sync no está disponible» [INC-1042]\n- «az keyvault secret show: 403 Forbidden, code ForbiddenByRbac» [INC-1038]\n- «La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo» [INC-1038]\n\n## Hipótesis\n- El vault kv-checkout-demo cambió de access policies a RBAC el 2026-11-28 a 13:50 UTC. La identidad administrada de config-sync quedó con rol Reader, que solo permite leer metadatos pero no secretos. Config-sync no arranca sin leer secretos, dejando a checkout-api sin configuración y haciendo fallar su readiness probe con 503. (confianza alta) [INC-1038] [INC-1042] [keyvault-acceso-denegado.md#0]\n\n## Pasos\n1. Asignar el rol mínimo necesario a la identidad correcta: az role assignment create --role \"Key Vault Secrets User\" --assignee <object-id> --scope <id-del-vault> [keyvault-acceso-denegado.md#0]\n2. Las asignaciones de rol pueden tardar algunos minutos en propagarse: reintentar con espera antes de escalar. [keyvault-acceso-denegado.md#0]\n3. Revisar los logs de la aplicación: kubectl logs <pod> -n <namespace> --since=15m para confirmar que config-sync lee secretos sin errores. [aks-readiness-probe.md#0]\n4. El incidente se considera resuelto cuando todas las réplicas muestran READY 1/1 durante 15 minutos, el Service tiene endpoints y la tasa de errores 5xx del Ingress vuelve a la línea base. [aks-readiness-probe.md#0]\n\n## Limitaciones\n- La evidencia no incluye el object-id de la identidad administrada ni el id del vault, necesarios para ejecutar la asignación de rol.\n- No hay confirmación de si el cambio de access policies a RBAC fue intencional o por error.\n- Se desconoce si existen restricciones adicionales como firewall del vault o si hay otros permisos faltantes."
+    }
+  ],
+  "contribuciones": [
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 1: investigador — No hay evidencia reunida. Es necesario investigar INC-1042 desde el inicio: recolectar hechos del incidente, logs, eventos y runbooks relevantes para establecer la base factual."
+    },
+    {
+      "agente": "investigador",
+      "consulta_id": "c1",
+      "accion": "investigar",
+      "estado": "ok",
+      "version": 1,
+      "resumen": "ronda 1: 5 llamada(s) (0 con error); nuevos incidentes: INC-1042, INC-1038; nuevos fragmentos: aks-readiness-probe.md#0, cicd-pipeline-failures.md#0, dns-coredns-fallas.md#0, keyvault-acceso-denegado.md#0, terraform-state-lock.md#0"
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 2: analista — El investigador completó la ronda 1 con 7 elementos nuevos (2 incidentes, 5 fragmentos de runbooks). Hay evidencia suficiente para que el analista elabore un diagnóstico: revisar INC-1042 e INC-1038 con los runbooks relacionados (AKS readiness, CI/CD, DNS CoreDNS, KeyVault, Terraform state lock) e identificar la causa raíz con hipótesis documentada."
+    },
+    {
+      "agente": "analista",
+      "consulta_id": "c1",
+      "accion": "analizar",
+      "estado": "ok",
+      "version": 1,
+      "resumen": "v1 sobre investigación v1: 5 observación(es), 1 hipótesis, 4 paso(s), evidencia suficiente: sí; herramientas: cronologia, verificar_cita"
+    },
+    {
+      "agente": "validador",
+      "consulta_id": "c1",
+      "accion": "validar",
+      "estado": "ok",
+      "version": 1,
+      "resumen": "aprobado"
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 3: sintetizador — Diagnóstico v1 aprobado con 5 observaciones, 1 hipótesis y 4 pasos referenciados. Investigación completó 7 elementos (2 incidentes + 5 runbooks). Evidencia suficiente validada. Proceder a redactar respuesta final."
+    },
+    {
+      "agente": "sintetizador",
+      "consulta_id": "c1",
+      "accion": "sintetizar",
+      "estado": "ok",
+      "version": 1,
+      "resumen": "respuesta final desde el diagnóstico aprobado"
+    }
+  ],
+  "ultimo_resultado": {
+    "tipo": "validada",
+    "motivo": "diagnóstico aprobado por el validador",
+    "fuentes": [
+      "keyvault-acceso-denegado.md#0",
+      "aks-readiness-probe.md#0"
+    ],
+    "incidentes": [
+      "INC-1042",
+      "INC-1038"
+    ],
+    "investigacion_version": 1,
+    "diagnostico_version": 1,
+    "resumen_descartado": false
+  }
+}

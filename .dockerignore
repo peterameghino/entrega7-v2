@@ -1,0 +1,23 @@
+# Nada local ni secreto entra en la imagen
+.env
+.env.*
+!.env.example
+.git
+.venv
+.claude
+.mcp.json
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.mypy_cache
+chroma_db
+memoria
+trazas
+resultados
+screenshots
+tests
+docs
+documentacion
+scripts
+*.ipynb
+*.log

@@ -1,0 +1,354 @@
+[
+  {
+    "modo": "hibrido",
+    "k": 5,
+    "preguntas": [
+      {
+        "id": "q1",
+        "documentos_fuente": [
+          "k8s-crashloopbackoff.md"
+        ],
+        "relevantes": [
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "recuperados": [
+          "k8s-crashloopbackoff.md#0",
+          "aks-readiness-probe.md#0",
+          "k8s-crashloopbackoff.md#1",
+          "nodo-disk-pressure.md#0",
+          "aks-imagepullbackoff.md#0"
+        ],
+        "aciertos": [
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "q2",
+        "documentos_fuente": [
+          "terraform-state-lock.md"
+        ],
+        "relevantes": [
+          "terraform-state-lock.md#0",
+          "terraform-state-lock.md#1"
+        ],
+        "recuperados": [
+          "terraform-state-lock.md#0",
+          "terraform-state-lock.md#1",
+          "aks-imagepullbackoff.md#0",
+          "keyvault-acceso-denegado.md#0",
+          "azure-api-throttling.md#0"
+        ],
+        "aciertos": [
+          "terraform-state-lock.md#0",
+          "terraform-state-lock.md#1"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "q3",
+        "documentos_fuente": [
+          "aks-imagepullbackoff.md"
+        ],
+        "relevantes": [
+          "aks-imagepullbackoff.md#0"
+        ],
+        "recuperados": [
+          "aks-imagepullbackoff.md#0",
+          "cicd-pipeline-failures.md#1",
+          "nodo-disk-pressure.md#0",
+          "keyvault-acceso-denegado.md#0",
+          "aks-readiness-probe.md#0"
+        ],
+        "aciertos": [
+          "aks-imagepullbackoff.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "q4",
+        "documentos_fuente": [
+          "azure-api-throttling.md"
+        ],
+        "relevantes": [
+          "azure-api-throttling.md#0"
+        ],
+        "recuperados": [
+          "azure-api-throttling.md#0",
+          "azure-api-throttling.md#1",
+          "cicd-pipeline-failures.md#1",
+          "aks-imagepullbackoff.md#0",
+          "aks-readiness-probe.md#0"
+        ],
+        "aciertos": [
+          "azure-api-throttling.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "q5",
+        "documentos_fuente": [
+          "incident-triage.txt",
+          "rollback-despliegues.md"
+        ],
+        "relevantes": [
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0"
+        ],
+        "recuperados": [
+          "rollback-despliegues.md#0",
+          "k8s-crashloopbackoff.md#0",
+          "k8s-crashloopbackoff.md#1",
+          "cicd-pipeline-failures.md#1",
+          "dns-coredns-fallas.md#1"
+        ],
+        "aciertos": [
+          "rollback-despliegues.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 0.5
+      }
+    ],
+    "precision_media": 0.24000000000000005,
+    "recall_medio": 0.9
+  },
+  {
+    "modo": "semantico",
+    "k": 5,
+    "preguntas": [
+      {
+        "id": "q1",
+        "documentos_fuente": [
+          "k8s-crashloopbackoff.md"
+        ],
+        "relevantes": [
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "recuperados": [
+          "k8s-crashloopbackoff.md#0",
+          "aks-readiness-probe.md#0",
+          "k8s-crashloopbackoff.md#1",
+          "aks-readiness-probe.md#1",
+          "nodo-disk-pressure.md#0"
+        ],
+        "aciertos": [
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "q2",
+        "documentos_fuente": [
+          "terraform-state-lock.md"
+        ],
+        "relevantes": [
+          "terraform-state-lock.md#0",
+          "terraform-state-lock.md#1"
+        ],
+        "recuperados": [
+          "terraform-state-lock.md#0",
+          "terraform-state-lock.md#1",
+          "keyvault-acceso-denegado.md#0",
+          "cicd-pipeline-failures.md#1",
+          "aks-imagepullbackoff.md#0"
+        ],
+        "aciertos": [
+          "terraform-state-lock.md#0",
+          "terraform-state-lock.md#1"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "q3",
+        "documentos_fuente": [
+          "aks-imagepullbackoff.md"
+        ],
+        "relevantes": [
+          "aks-imagepullbackoff.md#0"
+        ],
+        "recuperados": [
+          "aks-imagepullbackoff.md#0",
+          "cicd-pipeline-failures.md#1",
+          "nodo-disk-pressure.md#0",
+          "keyvault-acceso-denegado.md#0",
+          "aks-readiness-probe.md#0"
+        ],
+        "aciertos": [
+          "aks-imagepullbackoff.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "q4",
+        "documentos_fuente": [
+          "azure-api-throttling.md"
+        ],
+        "relevantes": [
+          "azure-api-throttling.md#0"
+        ],
+        "recuperados": [
+          "azure-api-throttling.md#0",
+          "azure-api-throttling.md#1",
+          "cicd-pipeline-failures.md#1",
+          "aks-readiness-probe.md#1",
+          "aks-imagepullbackoff.md#0"
+        ],
+        "aciertos": [
+          "azure-api-throttling.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "q5",
+        "documentos_fuente": [
+          "incident-triage.txt",
+          "rollback-despliegues.md"
+        ],
+        "relevantes": [
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0"
+        ],
+        "recuperados": [
+          "aks-readiness-probe.md#1",
+          "aks-readiness-probe.md#0",
+          "k8s-crashloopbackoff.md#0",
+          "rollback-despliegues.md#0",
+          "k8s-crashloopbackoff.md#1"
+        ],
+        "aciertos": [
+          "rollback-despliegues.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 0.5
+      }
+    ],
+    "precision_media": 0.24000000000000005,
+    "recall_medio": 0.9
+  },
+  {
+    "modo": "lexico",
+    "k": 5,
+    "preguntas": [
+      {
+        "id": "q1",
+        "documentos_fuente": [
+          "k8s-crashloopbackoff.md"
+        ],
+        "relevantes": [
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "recuperados": [
+          "k8s-crashloopbackoff.md#0",
+          "k8s-crashloopbackoff.md#1",
+          "aks-readiness-probe.md#0",
+          "dns-coredns-fallas.md#0",
+          "nodo-disk-pressure.md#0"
+        ],
+        "aciertos": [
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "q2",
+        "documentos_fuente": [
+          "terraform-state-lock.md"
+        ],
+        "relevantes": [
+          "terraform-state-lock.md#0",
+          "terraform-state-lock.md#1"
+        ],
+        "recuperados": [
+          "terraform-state-lock.md#0",
+          "terraform-state-lock.md#1",
+          "azure-api-throttling.md#0",
+          "k8s-crashloopbackoff.md#0",
+          "postgres-conexiones-agotadas.md#0"
+        ],
+        "aciertos": [
+          "terraform-state-lock.md#0",
+          "terraform-state-lock.md#1"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      },
+      {
+        "id": "q3",
+        "documentos_fuente": [
+          "aks-imagepullbackoff.md"
+        ],
+        "relevantes": [
+          "aks-imagepullbackoff.md#0"
+        ],
+        "recuperados": [
+          "aks-imagepullbackoff.md#0",
+          "cicd-pipeline-failures.md#1",
+          "nodo-disk-pressure.md#0",
+          "keyvault-acceso-denegado.md#0",
+          "aks-readiness-probe.md#0"
+        ],
+        "aciertos": [
+          "aks-imagepullbackoff.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "q4",
+        "documentos_fuente": [
+          "azure-api-throttling.md"
+        ],
+        "relevantes": [
+          "azure-api-throttling.md#0"
+        ],
+        "recuperados": [
+          "azure-api-throttling.md#0",
+          "azure-api-throttling.md#1",
+          "cicd-pipeline-failures.md#1",
+          "aks-readiness-probe.md#0",
+          "terraform-state-lock.md#0"
+        ],
+        "aciertos": [
+          "azure-api-throttling.md#0"
+        ],
+        "precision": 0.2,
+        "recall": 1.0
+      },
+      {
+        "id": "q5",
+        "documentos_fuente": [
+          "incident-triage.txt",
+          "rollback-despliegues.md"
+        ],
+        "relevantes": [
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0"
+        ],
+        "recuperados": [
+          "rollback-despliegues.md#0",
+          "incident-triage.txt#0",
+          "tls-certificados-expirados.md#0",
+          "k8s-crashloopbackoff.md#1",
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "aciertos": [
+          "incident-triage.txt#0",
+          "rollback-despliegues.md#0"
+        ],
+        "precision": 0.4,
+        "recall": 1.0
+      }
+    ],
+    "precision_media": 0.28,
+    "recall_medio": 1.0
+  }
+]

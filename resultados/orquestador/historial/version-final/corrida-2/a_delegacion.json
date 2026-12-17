@@ -1,0 +1,1370 @@
+{
+  "ejecucion": {
+    "pid": 42124,
+    "huella_codigo": "0b892598876a6200",
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5"
+  },
+  "thread_id": "verif6-1",
+  "inicio_utc": "2026-12-02T14:50:00Z",
+  "recursion_limit": 24,
+  "checkpoint_recuperado": null,
+  "mensajes_recuperados": 0,
+  "aportes_recuperados": 0,
+  "reanudada": false,
+  "consulta": "Investigá el incidente INC-1042 hasta la causa raíz y proponé los pasos a seguir, con referencias.",
+  "pasos": [
+    {
+      "paso": 1,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 1: investigador — No hay evidencia reunida sobre el incidente INC-1042. Es necesario recopilar hechos iniciales y fragmentos de runbooks relevantes antes de proceder al análisis."
+        }
+      ],
+      "decision": {
+        "numero": 1,
+        "propuesta": "investigador",
+        "motivo": "No hay evidencia reunida sobre el incidente INC-1042. Es necesario recopilar hechos iniciales y fragmentos de runbooks relevantes antes de proceder al análisis.",
+        "instruccion": "Reúne toda la información disponible sobre el incidente INC-1042: timestamps, síntomas reportados, servicios afectados, mensajes de error exactos y logs relevantes. Consulta los runbooks de diagnóstico relacionados con los síntomas encontrados y extrae fragmentos que puedan aplicar a la causa raíz.",
+        "destino": "investigador",
+        "regla": null,
+        "causa": null
+      }
+    },
+    {
+      "paso": 2,
+      "nodo": "investigador",
+      "aportes": [
+        {
+          "agente": "investigador",
+          "accion": "investigar",
+          "estado": "ok",
+          "version": 1,
+          "resumen": "ronda 1: 5 llamada(s) (0 con error); nuevos incidentes: INC-1042, INC-1038; nuevos fragmentos: aks-readiness-probe.md#0, dns-coredns-fallas.md#0, keyvault-acceso-denegado.md#0, terraform-state-lock.md#0"
+        }
+      ],
+      "investigacion": {
+        "version": 1,
+        "llamadas": [
+          {
+            "ronda": 1,
+            "herramienta": "obtener_incidente",
+            "argumentos": {
+              "incidente_id": "INC-1042"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "obtener_incidente",
+            "argumentos": {
+              "incidente_id": "INC-1038"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "Readiness probe failed HTTP 503 config-sync"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "config-sync no disponible diagnosis"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "Azure Key Vault RBAC ForbiddenByRbac identidad administrada permisos"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          }
+        ],
+        "incidentes": [
+          "INC-1042",
+          "INC-1038"
+        ],
+        "fragmentos": [
+          "aks-readiness-probe.md#0",
+          "dns-coredns-fallas.md#0",
+          "keyvault-acceso-denegado.md#0",
+          "terraform-state-lock.md#0"
+        ],
+        "pendientes": [],
+        "notas": "---\n\n## Información Reunida\n\n**Cadena de causa raíz identificada:**\n\n1. **INC-1042** (checkout-api): Las 3 réplicas están en `Running` pero `READY 0/1`. El Ingress responde 503 porque el readiness probe falla: el endpoint `/health/ready` devuelve 503 porque **config-sync no está disponible**.\n\n2. **INC-1038** (config-sync): Config-sync no completa el arranque. La identidad administrada obtiene `403 Forbidden` con código `ForbiddenByRbac` al intentar leer del Azure Key Vault. **Causa raíz: el 2026-11-28 a las 13:50 UTC, el vault `kv-checkout-demo` pasó de *access policies* al modelo **RBAC**, pero la identidad administrada de config-sync solo tiene asignado el rol `Reader` que no permite leer secretos.**\n\n**Evidencia reunida:**\n- Timestamps: INC-1038 inicia 2026-11-28T13:58:00Z (8 minutos después del cambio de RBAC); INC-1042 inicia 2026-11-28T14:05:00Z (cascada).\n- Síntomas exactos: `Readiness probe failed: HTTP probe failed with statuscode: 503` en checkout-api.\n- Logs: `az keyvault secret show: 403 Forbidden, code ForbiddenByRbac`.\n- Sin despliegues en 72h (descarta cambios de aplicación).\n\n**Runbooks encontrados:**\n- `aks-readiness-probe.md`: describe que fallos de readiness por dependencias caídas son normales y esperados.\n- `keyvault-acceso-denegado.md`: documenta que `Reader` no permite leer secretos; se necesita `Key Vault Secrets User`.\n\n**No se encontró:** runbooks específicos sobre migración de *access policies* a RBAC en Key Vault ni alertas preventivas sobre este cambio."
+      }
+    },
+    {
+      "paso": 3,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 2: analista — La investigación ha reunido 6 elementos nuevos en la ronda 1, incluyendo dos incidentes (INC-1042 e INC-1038) y cuatro fragmentos de runbooks con similitud relevante, particularmente keyvault-acceso-denegado.md#0 (similitud 0.7482) que apunta a problemas de identidad administrada y RBAC. Hay suficiente evidencia inicial para que el analista formule un diagnóstico preliminar."
+        }
+      ],
+      "decision": {
+        "numero": 2,
+        "propuesta": "analista",
+        "motivo": "La investigación ha reunido 6 elementos nuevos en la ronda 1, incluyendo dos incidentes (INC-1042 e INC-1038) y cuatro fragmentos de runbooks con similitud relevante, particularmente keyvault-acceso-denegado.md#0 (similitud 0.7482) que apunta a problemas de identidad administrada y RBAC. Hay suficiente evidencia inicial para que el analista formule un diagnóstico preliminar.",
+        "instruccion": "Analiza el incidente INC-1042 y el incidente relacionado INC-1038 junto con los fragmentos de runbooks encontrados (especialmente keyvault-acceso-denegado.md#0 sobre ForbiddenByRbac e identidad administrada). Produce un diagnóstico que cite literalmente los hechos de ambos incidentes, formule hipótesis de causa raíz y referencia los pasos de los runbooks aplicables.",
+        "destino": "analista",
+        "regla": null,
+        "causa": null
+      }
+    },
+    {
+      "paso": 4,
+      "nodo": "analista",
+      "aportes": [
+        {
+          "agente": "analista",
+          "accion": "analizar",
+          "estado": "ok",
+          "version": 1,
+          "resumen": "v1 sobre investigación v1: 5 observación(es), 2 hipótesis, 5 paso(s), evidencia suficiente: sí; herramientas: cronologia, verificar_cita"
+        }
+      ],
+      "diagnostico": {
+        "version": 1,
+        "basado_en_investigacion": 1,
+        "llamadas": [
+          {
+            "ronda": 1,
+            "herramienta": "cronologia",
+            "argumentos": {},
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "Las 3 réplicas de checkout-api están en Running pero READY 0/1",
+              "fuente": "INC-1042"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+              "fuente": "INC-1042"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "/health/ready devuelve 503 porque la dependencia config-sync no está disponible",
+              "fuente": "INC-1042"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "az keyvault secret show: 403 Forbidden, code ForbiddenByRbac",
+              "fuente": "INC-1038"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo",
+              "fuente": "INC-1038"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "entregar_diagnostico",
+            "argumentos": {
+              "evidencia_suficiente": true
+            },
+            "estado": "ok",
+            "codigo_error": null
+          }
+        ],
+        "observaciones": [
+          {
+            "texto": "Las 3 réplicas de checkout-api están en Running pero READY 0/1",
+            "fuente": "INC-1042"
+          },
+          {
+            "texto": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+            "fuente": "INC-1042"
+          },
+          {
+            "texto": "/health/ready devuelve 503 porque la dependencia config-sync no está disponible",
+            "fuente": "INC-1042"
+          },
+          {
+            "texto": "az keyvault secret show: 403 Forbidden, code ForbiddenByRbac",
+            "fuente": "INC-1038"
+          },
+          {
+            "texto": "La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo",
+            "fuente": "INC-1038"
+          }
+        ],
+        "hipotesis": [
+          {
+            "texto": "El cambio del vault kv-checkout-demo al modelo RBAC de Azure ocurrió 8 minutos antes del fallo de config-sync. Es probable que la identidad administrada de config-sync, que tenía permisos bajo el modelo anterior (access policies), no fue reasignada con el rol apropiado en el nuevo modelo RBAC. El rol Reader asignado actualmente solo permite ver metadatos del vault, no leer secretos, por lo que config-sync no puede completar su arranque.",
+            "fuentes": [
+              "INC-1038",
+              "keyvault-acceso-denegado.md#0"
+            ],
+            "confianza": "alta"
+          },
+          {
+            "texto": "Dado que config-sync no está disponible, el endpoint /health/ready de checkout-api devuelve 503 porque su dependencia declarada en el health check falla. Las 3 réplicas permanecen en estado Running pero sin alcanzar READY 1/1, lo que las descalifica de los endpoints del Service y causa que el Ingress responda 503 a los clientes.",
+            "fuentes": [
+              "INC-1042",
+              "INC-1038",
+              "aks-readiness-probe.md#0"
+            ],
+            "confianza": "alta"
+          }
+        ],
+        "pasos": [
+          {
+            "texto": "Para leer secretos, la identidad necesita el rol `Key Vault Secrets User` sobre el vault (o sobre el secreto). `Reader` no alcanza: solo permite ver metadatos del recurso, no el valor del secreto.",
+            "fuente": "keyvault-acceso-denegado.md#0"
+          },
+          {
+            "texto": "Asignar el rol mínimo necesario a la identidad correcta: `az role assignment create --role \"Key Vault Secrets User\" --assignee <object-id> --scope <id-del-vault>`.",
+            "fuente": "keyvault-acceso-denegado.md#0"
+          },
+          {
+            "texto": "Las asignaciones de rol pueden tardar algunos minutos en propagarse: reintentar con espera antes de escalar.",
+            "fuente": "keyvault-acceso-denegado.md#0"
+          },
+          {
+            "texto": "Leer los logs de la aplicación: `kubectl logs <pod> -n <namespace> --since=15m`. Es frecuente que el endpoint `/health/ready` devuelva 503 porque una dependencia (base de datos, caché o un secreto de Key Vault) no está disponible.",
+            "fuente": "aks-readiness-probe.md#0"
+          },
+          {
+            "texto": "El incidente se considera resuelto cuando todas las réplicas muestran `READY 1/1` durante 15 minutos, el Service tiene endpoints y la tasa de errores 5xx del Ingress vuelve a la línea base.",
+            "fuente": "aks-readiness-probe.md#0"
+          }
+        ],
+        "limitaciones": [
+          "La evidencia no confirma si la identidad administrada de config-sync se utilizó para acceder al vault bajo el modelo anterior (access policies) ni si se documentó la intención de cambiar a RBAC.",
+          "No hay confirmación de quién ejecutó el cambio a RBAC ni si se notificó al equipo de checkout-api sobre la transición antes del cambio.",
+          "No se confirma el ID de objeto (oid) específico de la identidad administrada de config-sync ni se menciona si hay otras identidades o secretos afectados por el cambio.",
+          "La evidencia no describe si hay intentos de reintentos automáticos en checkout-api o config-sync que pudieran aliviar el impacto durante el troubleshooting.",
+          "No se indica si el firewall del vault está habilitado o si hay restricciones de red que hayan podido cambiar coincidentemente con la transición a RBAC."
+        ],
+        "evidencia_suficiente": true,
+        "faltantes": []
+      }
+    },
+    {
+      "paso": 5,
+      "nodo": "validador",
+      "aportes": [
+        {
+          "agente": "validador",
+          "accion": "validar",
+          "estado": "rechazado",
+          "version": 1,
+          "resumen": "rechazado: hipótesis 1: «El cambio del vault kv-checkout-demo al modelo RBAC de Azure ocurrió 8 minutos a» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 1: «El rol Reader asignado actualmente solo permite ver metadatos del vault, no leer» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 2: «Dado que config-sync no está disponible, el endpoint /health/ready de checkout-a» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 2: «Las 3 réplicas permanecen "
+        }
+      ],
+      "validacion": {
+        "consulta_id": "c1",
+        "diagnostico_version": 1,
+        "investigacion_version": 1,
+        "aprobado": false,
+        "problemas": [
+          "hipótesis 1: «El cambio del vault kv-checkout-demo al modelo RBAC de Azure ocurrió 8 minutos a» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla",
+          "hipótesis 1: «El rol Reader asignado actualmente solo permite ver metadatos del vault, no leer» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla",
+          "hipótesis 2: «Dado que config-sync no está disponible, el endpoint /health/ready de checkout-a» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla",
+          "hipótesis 2: «Las 3 réplicas permanecen en estado Running pero sin alcanzar READY 1/1, lo que » se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla"
+        ]
+      }
+    },
+    {
+      "paso": 6,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 3: analista — El diagnóstico v1 rechazado contiene hipótesis presentadas como hechos sin respaldo en la evidencia; es necesario corregir la redacción para diferenciar observaciones literales de las evidencias de hipótesis probables, manteniendo las citas a los runbooks y fragmentos disponibles."
+        }
+      ],
+      "decision": {
+        "numero": 3,
+        "propuesta": "analista",
+        "motivo": "El diagnóstico v1 rechazado contiene hipótesis presentadas como hechos sin respaldo en la evidencia; es necesario corregir la redacción para diferenciar observaciones literales de las evidencias de hipótesis probables, manteniendo las citas a los runbooks y fragmentos disponibles.",
+        "instruccion": "Revisa el diagnóstico v1 y redacta una versión corregida (v2) donde: (1) cada hipótesis use términos como \"probablemente\", \"sugiere que\", \"es consistente con\" para evitar presentarlas como hechos; (2) cita explícitamente qué fragmento de runbook (keyvault-acceso-denegado.md#0, aks-readiness-probe.md#0, etc.) respalda cada observación e hipótesis; (3) mantén solo las hipótesis que tengan al menos una referencia en la evidencia reunida; (4) si una hipótesis carece totalmente de evidencia, elimínala e indica que se requiere investigación adicional para validarla.",
+        "destino": "analista",
+        "regla": null,
+        "causa": null
+      }
+    },
+    {
+      "paso": 7,
+      "nodo": "analista",
+      "aportes": [
+        {
+          "agente": "analista",
+          "accion": "analizar",
+          "estado": "ok",
+          "version": 2,
+          "resumen": "v2 sobre investigación v1: 5 observación(es), 2 hipótesis, 3 paso(s), evidencia suficiente: sí; herramientas: cronologia, verificar_cita"
+        }
+      ],
+      "diagnostico": {
+        "version": 2,
+        "basado_en_investigacion": 1,
+        "llamadas": [
+          {
+            "ronda": 2,
+            "herramienta": "cronologia",
+            "argumentos": {},
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+              "fuente": "INC-1042"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "/health/ready devuelve 503 porque la dependencia config-sync no está disponible",
+              "fuente": "INC-1042"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "az keyvault secret show: 403 Forbidden, code ForbiddenByRbac",
+              "fuente": "INC-1038"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo",
+              "fuente": "INC-1038"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "el vault kv-checkout-demo pasó de access policies al modelo de permisos RBAC",
+              "fuente": "INC-1038"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "entregar_diagnostico",
+            "argumentos": {
+              "evidencia_suficiente": true
+            },
+            "estado": "ok",
+            "codigo_error": null
+          }
+        ],
+        "observaciones": [
+          {
+            "texto": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+            "fuente": "INC-1042"
+          },
+          {
+            "texto": "/health/ready devuelve 503 porque la dependencia config-sync no está disponible",
+            "fuente": "INC-1042"
+          },
+          {
+            "texto": "az keyvault secret show: 403 Forbidden, code ForbiddenByRbac",
+            "fuente": "INC-1038"
+          },
+          {
+            "texto": "La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo",
+            "fuente": "INC-1038"
+          },
+          {
+            "texto": "el vault kv-checkout-demo pasó de access policies al modelo de permisos RBAC",
+            "fuente": "INC-1038"
+          }
+        ],
+        "hipotesis": [
+          {
+            "texto": "Probablemente el cambio del modelo de permisos del vault kv-checkout-demo a RBAC no incluyó la asignación del rol 'Key Vault Secrets User' a la identidad administrada de config-sync, dejándola solo con el rol Reader. Este rol no es suficiente para leer secretos, como se indica en keyvault-acceso-denegado.md#0: 'Reader no alcanza: solo permite ver metadatos del recurso, no el valor del secreto'. Esto causó que config-sync fallara al arrancar e impidió que checkout-api obtuviera su configuración.",
+            "fuentes": [
+              "INC-1038",
+              "INC-1042",
+              "keyvault-acceso-denegado.md#0"
+            ],
+            "confianza": "alta"
+          },
+          {
+            "texto": "La falla de config-sync propagó a checkout-api porque el endpoint /health/ready de checkout-api verifica la disponibilidad de config-sync. Como config-sync no pudo completar su arranque, retornó 503, provocando que la readiness probe fallara y los pods quedaran fuera del endpoint del Service, bloqueando el tráfico hacia el Ingress.",
+            "fuentes": [
+              "INC-1042",
+              "aks-readiness-probe.md#0"
+            ],
+            "confianza": "alta"
+          }
+        ],
+        "pasos": [
+          {
+            "texto": "Asignar el rol mínimo necesario a la identidad correcta: az role assignment create --role \"Key Vault Secrets User\" --assignee <object-id> --scope <id-del-vault>",
+            "fuente": "keyvault-acceso-denegado.md#0"
+          },
+          {
+            "texto": "Las asignaciones de rol pueden tardar algunos minutos en propagarse: reintentar con espera antes de escalar.",
+            "fuente": "keyvault-acceso-denegado.md#0"
+          },
+          {
+            "texto": "Verificar que todas las réplicas muestren READY 1/1 durante 15 minutos, el Service tenga endpoints y la tasa de errores 5xx del Ingress vuelva a la línea base.",
+            "fuente": "aks-readiness-probe.md#0"
+          }
+        ],
+        "limitaciones": [
+          "No se confirma explícitamente el object-id (oid) de la identidad administrada de config-sync; se requiere ejecutar el diagnóstico del runbook keyvault-acceso-denegado.md#0 para identificarlo.",
+          "No se tiene evidencia de qué otros secretos o permisos requiere config-sync más allá de la lectura de secretos; se asume que solo necesita 'Key Vault Secrets User'.",
+          "No consta si hay un firewall del vault habilitado que pudiera estar bloqueando las llamadas; se consideró solo el factor RBAC."
+        ],
+        "evidencia_suficiente": true,
+        "faltantes": [
+          "El object-id (oid) específico de la identidad administrada de config-sync para ejecutar el comando de asignación de rol.",
+          "Confirmación de que el scope de la asignación es el vault completo (kv-checkout-demo) o si hay secretos específicos que necesitan permisos granulares.",
+          "Estado actual del firewall del Key Vault (habilitado/deshabilitado y redes permitidas) para descartar ForbiddenByFirewall."
+        ]
+      }
+    },
+    {
+      "paso": 8,
+      "nodo": "validador",
+      "aportes": [
+        {
+          "agente": "validador",
+          "accion": "validar",
+          "estado": "rechazado",
+          "version": 2,
+          "resumen": "rechazado: hipótesis 1: «Este rol no es suficiente para leer secretos, como se indica en keyvault-acceso-» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 1: «Esto causó que config-sync fallara al arrancar e impidió que checkout-api obtuvi» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 2: «La falla de config-sync propagó a checkout-api porque el endpoint /health/ready » se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 2: «Como config-sync no pudo c"
+        }
+      ],
+      "validacion": {
+        "consulta_id": "c1",
+        "diagnostico_version": 2,
+        "investigacion_version": 1,
+        "aprobado": false,
+        "problemas": [
+          "hipótesis 1: «Este rol no es suficiente para leer secretos, como se indica en keyvault-acceso-» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla",
+          "hipótesis 1: «Esto causó que config-sync fallara al arrancar e impidió que checkout-api obtuvi» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla",
+          "hipótesis 2: «La falla de config-sync propagó a checkout-api porque el endpoint /health/ready » se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla",
+          "hipótesis 2: «Como config-sync no pudo completar su arranque, retornó 503, provocando que la r» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla"
+        ]
+      }
+    },
+    {
+      "paso": 9,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 4: analista — El diagnóstico v2 fue rechazado por presentar hipótesis como hechos sin respaldo en la evidencia recopilada. Es necesario corregir la redacción de las cuatro hipótesis (1 y 2), reformulándolas como afirmaciones probables o condicionales basadas en los fragmentos disponibles."
+        }
+      ],
+      "decision": {
+        "numero": 4,
+        "propuesta": "analista",
+        "motivo": "El diagnóstico v2 fue rechazado por presentar hipótesis como hechos sin respaldo en la evidencia recopilada. Es necesario corregir la redacción de las cuatro hipótesis (1 y 2), reformulándolas como afirmaciones probables o condicionales basadas en los fragmentos disponibles.",
+        "instruccion": "Revisa el diagnóstico v2 y reformula las cuatro hipótesis rechazadas: en lugar de presentarlas como certezas, redáctalas con expresiones como \"probablemente\", \"podría ser\", \"sugiere que\" o \"si…, entonces\". Asegúrate de que cada hipótesis esté anclada en las observaciones y fragmentos de runbooks disponibles (keyvault-acceso-denegado.md#0, aks-readiness-probe.md#0, etc.). Mantén las 5 observaciones y los 3 pasos ya validados.",
+        "destino": "analista",
+        "regla": null,
+        "causa": null
+      }
+    },
+    {
+      "paso": 10,
+      "nodo": "analista",
+      "aportes": [
+        {
+          "agente": "analista",
+          "accion": "analizar",
+          "estado": "ok",
+          "version": 3,
+          "resumen": "v3 sobre investigación v1: 5 observación(es), 4 hipótesis, 3 paso(s), evidencia suficiente: sí; herramientas: cronologia, verificar_cita"
+        }
+      ],
+      "diagnostico": {
+        "version": 3,
+        "basado_en_investigacion": 1,
+        "llamadas": [
+          {
+            "ronda": 3,
+            "herramienta": "cronologia",
+            "argumentos": {},
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 3,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "Las 3 réplicas de checkout-api están en Running pero READY 0/1",
+              "fuente": "INC-1042"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 3,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+              "fuente": "INC-1042"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 3,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "/health/ready devuelve 503 porque la dependencia config-sync no está disponible",
+              "fuente": "INC-1042"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 3,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo",
+              "fuente": "INC-1038"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 3,
+            "herramienta": "verificar_cita",
+            "argumentos": {
+              "texto": "el vault kv-checkout-demo pasó de access policies al modelo de permisos RBAC",
+              "fuente": "INC-1038"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 3,
+            "herramienta": "entregar_diagnostico",
+            "argumentos": {
+              "evidencia_suficiente": true
+            },
+            "estado": "error",
+            "codigo_error": null
+          },
+          {
+            "ronda": 3,
+            "herramienta": "entregar_diagnostico",
+            "argumentos": {
+              "evidencia_suficiente": true
+            },
+            "estado": "ok",
+            "codigo_error": null
+          }
+        ],
+        "observaciones": [
+          {
+            "texto": "Las 3 réplicas de checkout-api están en Running pero READY 0/1",
+            "fuente": "INC-1042"
+          },
+          {
+            "texto": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+            "fuente": "INC-1042"
+          },
+          {
+            "texto": "/health/ready devuelve 503 porque la dependencia config-sync no está disponible",
+            "fuente": "INC-1042"
+          },
+          {
+            "texto": "La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo",
+            "fuente": "INC-1038"
+          },
+          {
+            "texto": "el vault kv-checkout-demo pasó de access policies al modelo de permisos RBAC",
+            "fuente": "INC-1038"
+          }
+        ],
+        "hipotesis": [
+          {
+            "texto": "La identidad de config-sync probablemente carece del rol Key Vault Secrets User tras la migración del vault a RBAC. Con solo Reader no puede leer secretos, impidiendo que config-sync arranque y dejando checkout-api sin configuración.",
+            "fuentes": [
+              "INC-1038",
+              "INC-1042",
+              "keyvault-acceso-denegado.md#0"
+            ],
+            "confianza": "alta"
+          },
+          {
+            "texto": "Si la readiness probe falla en checkout-api porque config-sync no está disponible, entonces el pod queda en Running pero sin recibir tráfico, generando 503 en el Ingress.",
+            "fuentes": [
+              "INC-1042",
+              "aks-readiness-probe.md#0"
+            ],
+            "confianza": "alta"
+          },
+          {
+            "texto": "El cambio a modelo RBAC probablemente desactivó las access policies anteriores, haciendo que Reader sea insuficiente bajo el nuevo modelo.",
+            "fuentes": [
+              "INC-1038",
+              "keyvault-acceso-denegado.md#0"
+            ],
+            "confianza": "media"
+          },
+          {
+            "texto": "La ausencia de despliegues en 72 horas sugiere que el problema no es en checkout-api sino en sus dependencias externas o permisos.",
+            "fuentes": [
+              "INC-1042",
+              "aks-readiness-probe.md#0"
+            ],
+            "confianza": "media"
+          }
+        ],
+        "pasos": [
+          {
+            "texto": "Asignar el rol mínimo necesario a la identidad correcta: az role assignment create --role \"Key Vault Secrets User\" --assignee <object-id> --scope <id-del-vault>",
+            "fuente": "keyvault-acceso-denegado.md#0"
+          },
+          {
+            "texto": "Las asignaciones de rol pueden tardar algunos minutos en propagarse: reintentar con espera antes de escalar.",
+            "fuente": "keyvault-acceso-denegado.md#0"
+          },
+          {
+            "texto": "El incidente se considera resuelto cuando todas las réplicas muestran READY 1/1 durante 15 minutos, el Service tiene endpoints y la tasa de errores 5xx del Ingress vuelve a la línea base.",
+            "fuente": "aks-readiness-probe.md#0"
+          }
+        ],
+        "limitaciones": [
+          "La evidencia no confirma el object-id exacto de la identidad administrada de config-sync; se debe extraer del error antes de ejecutar el comando.",
+          "No se ha confirmado si el vault tiene firewall habilitado que pueda estar bloqueando llamadas.",
+          "La migración a RBAC no especifica si se ejecutó migración de permisos ni validación de nuevos roles."
+        ],
+        "evidencia_suficiente": true,
+        "faltantes": []
+      }
+    },
+    {
+      "paso": 11,
+      "nodo": "validador",
+      "aportes": [
+        {
+          "agente": "validador",
+          "accion": "validar",
+          "estado": "rechazado",
+          "version": 3,
+          "resumen": "rechazado: hipótesis 1: afirma cambios o transiciones que su evidencia no dice (dejando); hipótesis 1: «Con solo Reader no puede leer secretos, impidiendo que config-sync arranque y de» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 2: «Si la readiness probe falla en checkout-api porque config-sync no está disponibl» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla"
+        }
+      ],
+      "validacion": {
+        "consulta_id": "c1",
+        "diagnostico_version": 3,
+        "investigacion_version": 1,
+        "aprobado": false,
+        "problemas": [
+          "hipótesis 1: afirma cambios o transiciones que su evidencia no dice (dejando)",
+          "hipótesis 1: «Con solo Reader no puede leer secretos, impidiendo que config-sync arranque y de» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla",
+          "hipótesis 2: «Si la readiness probe falla en checkout-api porque config-sync no está disponibl» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla"
+        ]
+      }
+    },
+    {
+      "paso": 12,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 5: cierre — El análisis ha alcanzado el límite de iteraciones (4 decisiones) sin lograr un diagnóstico validado. Las hipótesis han sido rechazadas repetidamente por presentar afirmaciones como hechos sin respaldo explícito en la evidencia recopilada, y el analista ya no puede iterar."
+        }
+      ],
+      "decision": {
+        "numero": 5,
+        "propuesta": "cierre",
+        "motivo": "El análisis ha alcanzado el límite de iteraciones (4 decisiones) sin lograr un diagnóstico validado. Las hipótesis han sido rechazadas repetidamente por presentar afirmaciones como hechos sin respaldo explícito en la evidencia recopilada, y el analista ya no puede iterar.",
+        "instruccion": "",
+        "destino": "cierre",
+        "regla": null,
+        "causa": null
+      }
+    },
+    {
+      "paso": 13,
+      "nodo": "cierre",
+      "aportes": [
+        {
+          "agente": "cierre",
+          "accion": "cerrar",
+          "estado": "ok",
+          "version": null,
+          "resumen": "evidencia_insuficiente (cierre_del_supervisor): el supervisor cerró la consulta sin un diagnóstico aprobado (El análisis ha alcanzado el límite de iteraciones (4 decisiones) sin lograr un diagnóstico validado. Las hipótesis han sido rechazadas repetidamente por presentar afirmaciones como hechos sin respaldo explícito en la evidencia recopilada, y el analista ya no puede iterar.)"
+        }
+      ],
+      "resultado": {
+        "tipo": "evidencia_insuficiente",
+        "causa": "cierre_del_supervisor",
+        "motivo": "el supervisor cerró la consulta sin un diagnóstico aprobado (El análisis ha alcanzado el límite de iteraciones (4 decisiones) sin lograr un diagnóstico validado. Las hipótesis han sido rechazadas repetidamente por presentar afirmaciones como hechos sin respaldo explícito en la evidencia recopilada, y el analista ya no puede iterar.)",
+        "fuentes": [],
+        "incidentes": [
+          "INC-1042",
+          "INC-1038"
+        ],
+        "investigacion_version": 1,
+        "diagnostico_version": 3,
+        "seleccion_por_defecto": false
+      }
+    }
+  ],
+  "consulta_id": "c1",
+  "ruta": [
+    "supervisor",
+    "investigador",
+    "supervisor",
+    "analista",
+    "validador",
+    "supervisor",
+    "analista",
+    "validador",
+    "supervisor",
+    "analista",
+    "validador",
+    "supervisor",
+    "cierre"
+  ],
+  "eventos": [
+    {
+      "n": 1,
+      "tipo": "llm",
+      "agente": "supervisor"
+    },
+    {
+      "n": 2,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 3,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "obtener_incidente",
+      "argumentos": {
+        "incidente_id": "INC-1042"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 4,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 5,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "obtener_incidente",
+      "argumentos": {
+        "incidente_id": "INC-1038"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 6,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "Readiness probe failed HTTP 503 config-sync"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 7,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "config-sync no disponible diagnosis"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 8,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 9,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "Azure Key Vault RBAC ForbiddenByRbac identidad administrada permisos"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 10,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 11,
+      "tipo": "llm",
+      "agente": "supervisor"
+    },
+    {
+      "n": 12,
+      "tipo": "llm",
+      "agente": "analista"
+    },
+    {
+      "n": 13,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "cronologia",
+      "argumentos": {},
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 14,
+      "tipo": "llm",
+      "agente": "analista"
+    },
+    {
+      "n": 15,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "Las 3 réplicas de checkout-api están en Running pero READY 0/1",
+        "fuente": "INC-1042"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 16,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+        "fuente": "INC-1042"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 17,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "/health/ready devuelve 503 porque la dependencia config-sync no está disponible",
+        "fuente": "INC-1042"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 18,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "az keyvault secret show: 403 Forbidden, code ForbiddenByRbac",
+        "fuente": "INC-1038"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 19,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo",
+        "fuente": "INC-1038"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 20,
+      "tipo": "llm",
+      "agente": "analista"
+    },
+    {
+      "n": 21,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "entregar_diagnostico",
+      "argumentos": {
+        "evidencia_suficiente": true
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 22,
+      "tipo": "llm",
+      "agente": "supervisor"
+    },
+    {
+      "n": 23,
+      "tipo": "llm",
+      "agente": "analista"
+    },
+    {
+      "n": 24,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "cronologia",
+      "argumentos": {},
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 25,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+        "fuente": "INC-1042"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 26,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "/health/ready devuelve 503 porque la dependencia config-sync no está disponible",
+        "fuente": "INC-1042"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 27,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "az keyvault secret show: 403 Forbidden, code ForbiddenByRbac",
+        "fuente": "INC-1038"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 28,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo",
+        "fuente": "INC-1038"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 29,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "el vault kv-checkout-demo pasó de access policies al modelo de permisos RBAC",
+        "fuente": "INC-1038"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 30,
+      "tipo": "llm",
+      "agente": "analista"
+    },
+    {
+      "n": 31,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "entregar_diagnostico",
+      "argumentos": {
+        "evidencia_suficiente": true
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 32,
+      "tipo": "llm",
+      "agente": "supervisor"
+    },
+    {
+      "n": 33,
+      "tipo": "llm",
+      "agente": "analista"
+    },
+    {
+      "n": 34,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "cronologia",
+      "argumentos": {},
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 35,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "Las 3 réplicas de checkout-api están en Running pero READY 0/1",
+        "fuente": "INC-1042"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 36,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+        "fuente": "INC-1042"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 37,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "/health/ready devuelve 503 porque la dependencia config-sync no está disponible",
+        "fuente": "INC-1042"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 38,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo",
+        "fuente": "INC-1038"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 39,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "verificar_cita",
+      "argumentos": {
+        "texto": "el vault kv-checkout-demo pasó de access policies al modelo de permisos RBAC",
+        "fuente": "INC-1038"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 40,
+      "tipo": "llm",
+      "agente": "analista"
+    },
+    {
+      "n": 41,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "entregar_diagnostico",
+      "argumentos": {
+        "evidencia_suficiente": true
+      },
+      "estado": "error",
+      "codigo_error": null
+    },
+    {
+      "n": 42,
+      "tipo": "llm",
+      "agente": "analista"
+    },
+    {
+      "n": 43,
+      "tipo": "herramienta",
+      "agente": "analista",
+      "herramienta": "entregar_diagnostico",
+      "argumentos": {
+        "evidencia_suficiente": true
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 44,
+      "tipo": "llm",
+      "agente": "supervisor"
+    }
+  ],
+  "decisiones": [
+    {
+      "numero": 1,
+      "propuesta": "investigador",
+      "motivo": "No hay evidencia reunida sobre el incidente INC-1042. Es necesario recopilar hechos iniciales y fragmentos de runbooks relevantes antes de proceder al análisis.",
+      "instruccion": "Reúne toda la información disponible sobre el incidente INC-1042: timestamps, síntomas reportados, servicios afectados, mensajes de error exactos y logs relevantes. Consulta los runbooks de diagnóstico relacionados con los síntomas encontrados y extrae fragmentos que puedan aplicar a la causa raíz.",
+      "destino": "investigador",
+      "regla": null,
+      "causa": null
+    },
+    {
+      "numero": 2,
+      "propuesta": "analista",
+      "motivo": "La investigación ha reunido 6 elementos nuevos en la ronda 1, incluyendo dos incidentes (INC-1042 e INC-1038) y cuatro fragmentos de runbooks con similitud relevante, particularmente keyvault-acceso-denegado.md#0 (similitud 0.7482) que apunta a problemas de identidad administrada y RBAC. Hay suficiente evidencia inicial para que el analista formule un diagnóstico preliminar.",
+      "instruccion": "Analiza el incidente INC-1042 y el incidente relacionado INC-1038 junto con los fragmentos de runbooks encontrados (especialmente keyvault-acceso-denegado.md#0 sobre ForbiddenByRbac e identidad administrada). Produce un diagnóstico que cite literalmente los hechos de ambos incidentes, formule hipótesis de causa raíz y referencia los pasos de los runbooks aplicables.",
+      "destino": "analista",
+      "regla": null,
+      "causa": null
+    },
+    {
+      "numero": 3,
+      "propuesta": "analista",
+      "motivo": "El diagnóstico v1 rechazado contiene hipótesis presentadas como hechos sin respaldo en la evidencia; es necesario corregir la redacción para diferenciar observaciones literales de las evidencias de hipótesis probables, manteniendo las citas a los runbooks y fragmentos disponibles.",
+      "instruccion": "Revisa el diagnóstico v1 y redacta una versión corregida (v2) donde: (1) cada hipótesis use términos como \"probablemente\", \"sugiere que\", \"es consistente con\" para evitar presentarlas como hechos; (2) cita explícitamente qué fragmento de runbook (keyvault-acceso-denegado.md#0, aks-readiness-probe.md#0, etc.) respalda cada observación e hipótesis; (3) mantén solo las hipótesis que tengan al menos una referencia en la evidencia reunida; (4) si una hipótesis carece totalmente de evidencia, elimínala e indica que se requiere investigación adicional para validarla.",
+      "destino": "analista",
+      "regla": null,
+      "causa": null
+    },
+    {
+      "numero": 4,
+      "propuesta": "analista",
+      "motivo": "El diagnóstico v2 fue rechazado por presentar hipótesis como hechos sin respaldo en la evidencia recopilada. Es necesario corregir la redacción de las cuatro hipótesis (1 y 2), reformulándolas como afirmaciones probables o condicionales basadas en los fragmentos disponibles.",
+      "instruccion": "Revisa el diagnóstico v2 y reformula las cuatro hipótesis rechazadas: en lugar de presentarlas como certezas, redáctalas con expresiones como \"probablemente\", \"podría ser\", \"sugiere que\" o \"si…, entonces\". Asegúrate de que cada hipótesis esté anclada en las observaciones y fragmentos de runbooks disponibles (keyvault-acceso-denegado.md#0, aks-readiness-probe.md#0, etc.). Mantén las 5 observaciones y los 3 pasos ya validados.",
+      "destino": "analista",
+      "regla": null,
+      "causa": null
+    },
+    {
+      "numero": 5,
+      "propuesta": "cierre",
+      "motivo": "El análisis ha alcanzado el límite de iteraciones (4 decisiones) sin lograr un diagnóstico validado. Las hipótesis han sido rechazadas repetidamente por presentar afirmaciones como hechos sin respaldo explícito en la evidencia recopilada, y el analista ya no puede iterar.",
+      "instruccion": "",
+      "destino": "cierre",
+      "regla": null,
+      "causa": null
+    }
+  ],
+  "contribuciones": [
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 1: investigador — No hay evidencia reunida sobre el incidente INC-1042. Es necesario recopilar hechos iniciales y fragmentos de runbooks relevantes antes de proceder al análisis."
+    },
+    {
+      "agente": "investigador",
+      "consulta_id": "c1",
+      "accion": "investigar",
+      "estado": "ok",
+      "version": 1,
+      "resumen": "ronda 1: 5 llamada(s) (0 con error); nuevos incidentes: INC-1042, INC-1038; nuevos fragmentos: aks-readiness-probe.md#0, dns-coredns-fallas.md#0, keyvault-acceso-denegado.md#0, terraform-state-lock.md#0"
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 2: analista — La investigación ha reunido 6 elementos nuevos en la ronda 1, incluyendo dos incidentes (INC-1042 e INC-1038) y cuatro fragmentos de runbooks con similitud relevante, particularmente keyvault-acceso-denegado.md#0 (similitud 0.7482) que apunta a problemas de identidad administrada y RBAC. Hay suficiente evidencia inicial para que el analista formule un diagnóstico preliminar."
+    },
+    {
+      "agente": "analista",
+      "consulta_id": "c1",
+      "accion": "analizar",
+      "estado": "ok",
+      "version": 1,
+      "resumen": "v1 sobre investigación v1: 5 observación(es), 2 hipótesis, 5 paso(s), evidencia suficiente: sí; herramientas: cronologia, verificar_cita"
+    },
+    {
+      "agente": "validador",
+      "consulta_id": "c1",
+      "accion": "validar",
+      "estado": "rechazado",
+      "version": 1,
+      "resumen": "rechazado: hipótesis 1: «El cambio del vault kv-checkout-demo al modelo RBAC de Azure ocurrió 8 minutos a» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 1: «El rol Reader asignado actualmente solo permite ver metadatos del vault, no leer» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 2: «Dado que config-sync no está disponible, el endpoint /health/ready de checkout-a» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 2: «Las 3 réplicas permanecen "
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 3: analista — El diagnóstico v1 rechazado contiene hipótesis presentadas como hechos sin respaldo en la evidencia; es necesario corregir la redacción para diferenciar observaciones literales de las evidencias de hipótesis probables, manteniendo las citas a los runbooks y fragmentos disponibles."
+    },
+    {
+      "agente": "analista",
+      "consulta_id": "c1",
+      "accion": "analizar",
+      "estado": "ok",
+      "version": 2,
+      "resumen": "v2 sobre investigación v1: 5 observación(es), 2 hipótesis, 3 paso(s), evidencia suficiente: sí; herramientas: cronologia, verificar_cita"
+    },
+    {
+      "agente": "validador",
+      "consulta_id": "c1",
+      "accion": "validar",
+      "estado": "rechazado",
+      "version": 2,
+      "resumen": "rechazado: hipótesis 1: «Este rol no es suficiente para leer secretos, como se indica en keyvault-acceso-» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 1: «Esto causó que config-sync fallara al arrancar e impidió que checkout-api obtuvi» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 2: «La falla de config-sync propagó a checkout-api porque el endpoint /health/ready » se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 2: «Como config-sync no pudo c"
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 4: analista — El diagnóstico v2 fue rechazado por presentar hipótesis como hechos sin respaldo en la evidencia recopilada. Es necesario corregir la redacción de las cuatro hipótesis (1 y 2), reformulándolas como afirmaciones probables o condicionales basadas en los fragmentos disponibles."
+    },
+    {
+      "agente": "analista",
+      "consulta_id": "c1",
+      "accion": "analizar",
+      "estado": "ok",
+      "version": 3,
+      "resumen": "v3 sobre investigación v1: 5 observación(es), 4 hipótesis, 3 paso(s), evidencia suficiente: sí; herramientas: cronologia, verificar_cita"
+    },
+    {
+      "agente": "validador",
+      "consulta_id": "c1",
+      "accion": "validar",
+      "estado": "rechazado",
+      "version": 3,
+      "resumen": "rechazado: hipótesis 1: afirma cambios o transiciones que su evidencia no dice (dejando); hipótesis 1: «Con solo Reader no puede leer secretos, impidiendo que config-sync arranque y de» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla; hipótesis 2: «Si la readiness probe falla en checkout-api porque config-sync no está disponibl» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla"
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 5: cierre — El análisis ha alcanzado el límite de iteraciones (4 decisiones) sin lograr un diagnóstico validado. Las hipótesis han sido rechazadas repetidamente por presentar afirmaciones como hechos sin respaldo explícito en la evidencia recopilada, y el analista ya no puede iterar."
+    },
+    {
+      "agente": "cierre",
+      "consulta_id": "c1",
+      "accion": "cerrar",
+      "estado": "ok",
+      "version": null,
+      "resumen": "evidencia_insuficiente (cierre_del_supervisor): el supervisor cerró la consulta sin un diagnóstico aprobado (El análisis ha alcanzado el límite de iteraciones (4 decisiones) sin lograr un diagnóstico validado. Las hipótesis han sido rechazadas repetidamente por presentar afirmaciones como hechos sin respaldo explícito en la evidencia recopilada, y el analista ya no puede iterar.)"
+    }
+  ],
+  "respuesta": "No hay evidencia suficiente para dar un diagnóstico validado de esta consulta.\n\nMotivo: el supervisor cerró la consulta sin un diagnóstico aprobado.\nEvidencia reunida: INC-1042, INC-1038, aks-readiness-probe.md#0, dns-coredns-fallas.md#0, keyvault-acceso-denegado.md#0, terraform-state-lock.md#0. Puede consultarse, pero no alcanzó para un diagnóstico aprobado.\n\nQué falta:\n- validación: hipótesis 1: afirma cambios o transiciones que su evidencia no dice (dejando)\n- validación: hipótesis 1: «Con solo Reader no puede leer secretos, impidiendo que config-sync arranque y de» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla\n- validación: hipótesis 2: «Si la readiness probe falla en checkout-api porque config-sync no está disponibl» se presenta como hecho sin estar en la evidencia; redactarla como probable o quitarla",
+  "resultado": {
+    "tipo": "evidencia_insuficiente",
+    "causa": "cierre_del_supervisor",
+    "motivo": "el supervisor cerró la consulta sin un diagnóstico aprobado (El análisis ha alcanzado el límite de iteraciones (4 decisiones) sin lograr un diagnóstico validado. Las hipótesis han sido rechazadas repetidamente por presentar afirmaciones como hechos sin respaldo explícito en la evidencia recopilada, y el analista ya no puede iterar.)",
+    "fuentes": [],
+    "incidentes": [
+      "INC-1042",
+      "INC-1038"
+    ],
+    "investigacion_version": 1,
+    "diagnostico_version": 3,
+    "seleccion_por_defecto": false
+  },
+  "mensajes_en_hilo": 2,
+  "checkpoint_final": "1f1ee5fd-c634-690c-800d-86973d15fd09",
+  "pendiente": [],
+  "llamadas_llm": 17,
+  "llamadas_por_agente": {
+    "supervisor": 5,
+    "investigador": 4,
+    "analista": 8
+  },
+  "tokens_entrada": 86587,
+  "tokens_salida": 8387
+}

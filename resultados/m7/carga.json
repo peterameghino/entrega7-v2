@@ -1,0 +1,157 @@
+{
+  "inicio_utc": "2026-12-02T20:59:17+00:00",
+  "fin_utc": "2026-12-02T21:00:49+00:00",
+  "url": "http://127.0.0.1:8000",
+  "tareas": [
+    {
+      "job_id": "b23281a347c248148d3f30de39722a25",
+      "pregunta": "Investigá el incidente INC-1042 hasta la causa raíz y proponé los pasos a seguir, con referencias.",
+      "http_status": 202,
+      "estado": "DONE",
+      "trace_ids": [
+        "7fa4a6ec0cc7759bd8b155493c150143"
+      ],
+      "worker": [
+        "e9fa57160651-1-d0a06f"
+      ],
+      "diagnostico": "limite",
+      "error": null,
+      "aceptacion_http_ms": 60.9,
+      "server_timing": "persistir-y-encolar;dur=0.5",
+      "espera_en_cola_ms": 177.0,
+      "ejecucion_ms": 91206.0,
+      "total_ms": 91384.0,
+      "llamadas_llm": 21,
+      "errores_llm": 0,
+      "tokens_entrada": 108981,
+      "tokens_salida": 8266,
+      "costo_estimado_usd": 0.150311
+    },
+    {
+      "job_id": "ada848031cca4a5284e3820ab4e67232",
+      "pregunta": "Investigá el incidente INC-1038 y explicá por qué config-sync no puede leer sus secretos, con referencias.",
+      "http_status": 202,
+      "estado": "DONE",
+      "trace_ids": [
+        "4c993d4c95d76357657ccacbb3c55575"
+      ],
+      "worker": [
+        "e9fa57160651-1-d0a06f"
+      ],
+      "diagnostico": "validada",
+      "error": null,
+      "aceptacion_http_ms": 62.6,
+      "server_timing": "persistir-y-encolar;dur=4.0",
+      "espera_en_cola_ms": 200.0,
+      "ejecucion_ms": 57842.0,
+      "total_ms": 58043.0,
+      "llamadas_llm": 15,
+      "errores_llm": 0,
+      "tokens_entrada": 73239,
+      "tokens_salida": 5539,
+      "costo_estimado_usd": 0.100934
+    },
+    {
+      "job_id": "4070cfdacdd0492ebae2c00a8b870e69",
+      "pregunta": "Investigá el incidente INC-1051 hasta la causa raíz y proponé los pasos a seguir, con referencias.",
+      "http_status": 202,
+      "estado": "DONE",
+      "trace_ids": [
+        "8ab8e139bfdebe0fb0e343cd8ef219a0"
+      ],
+      "worker": [
+        "e9fa57160651-1-d0a06f"
+      ],
+      "diagnostico": "validada",
+      "error": null,
+      "aceptacion_http_ms": 62.4,
+      "server_timing": "persistir-y-encolar;dur=3.3",
+      "espera_en_cola_ms": 191.0,
+      "ejecucion_ms": 58822.0,
+      "total_ms": 59014.0,
+      "llamadas_llm": 13,
+      "errores_llm": 0,
+      "tokens_entrada": 49654,
+      "tokens_salida": 5635,
+      "costo_estimado_usd": 0.077829
+    },
+    {
+      "job_id": "48dd78f8f2174c72a20444226963c484",
+      "pregunta": "Investigá el incidente INC-1060 y proponé los pasos a seguir según los runbooks, con referencias.",
+      "http_status": 202,
+      "estado": "DONE",
+      "trace_ids": [
+        "53e1a80c8b55d99093ee8df98371f74b"
+      ],
+      "worker": [
+        "e9fa57160651-1-d0a06f"
+      ],
+      "diagnostico": "evidencia_insuficiente",
+      "error": null,
+      "aceptacion_http_ms": 63.2,
+      "server_timing": "persistir-y-encolar;dur=3.8",
+      "espera_en_cola_ms": 209.0,
+      "ejecucion_ms": 55013.0,
+      "total_ms": 55223.0,
+      "llamadas_llm": 16,
+      "errores_llm": 0,
+      "tokens_entrada": 94770,
+      "tokens_salida": 4642,
+      "costo_estimado_usd": 0.11798
+    },
+    {
+      "job_id": "61d9c9c809bd48c7be9f6bd4dd517286",
+      "pregunta": "Investigá el incidente INC-1063 y decí si la evidencia alcanza para un diagnóstico, con referencias.",
+      "http_status": 202,
+      "estado": "DONE",
+      "trace_ids": [
+        "1344885dca3c2bdded5becd4e2f1a3ad"
+      ],
+      "worker": [
+        "e9fa57160651-1-d0a06f"
+      ],
+      "diagnostico": "evidencia_insuficiente",
+      "error": null,
+      "aceptacion_http_ms": 60.4,
+      "server_timing": "persistir-y-encolar;dur=1.7",
+      "espera_en_cola_ms": 3.0,
+      "ejecucion_ms": 22308.0,
+      "total_ms": 22311.0,
+      "llamadas_llm": 8,
+      "errores_llm": 0,
+      "tokens_entrada": 14806,
+      "tokens_salida": 1872,
+      "costo_estimado_usd": 0.024166
+    }
+  ],
+  "agregado": {
+    "n": 5,
+    "job_ids_distintos": 5,
+    "terminadas": 5,
+    "por_estado": {
+      "DONE": 5
+    },
+    "solapamiento_maximo_de_ejecuciones": 5,
+    "aceptacion_http_ms": {
+      "max": 63.2,
+      "p95": 63.1
+    },
+    "ejecucion_ms": {
+      "min": 22308.0,
+      "p50": 57842.0,
+      "p95": 84729.2,
+      "max": 91206.0
+    },
+    "health_durante_la_carga_ms": {
+      "consultas": 45,
+      "p95": 41.2,
+      "max": 42.6
+    },
+    "llamadas_llm": 73,
+    "errores_llm": 0,
+    "tokens_entrada": 341450,
+    "tokens_salida": 25954,
+    "costo_estimado_usd_total": 0.47122,
+    "nota": "costos estimados con la tabla de precios del worker; percentiles calculados como control cruzado"
+  }
+}

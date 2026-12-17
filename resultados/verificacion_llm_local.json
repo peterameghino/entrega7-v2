@@ -1,0 +1,338 @@
+{
+  "fecha_utc": "2026-11-30T14:09:35Z",
+  "sistema": "local",
+  "proveedor": "anthropic",
+  "modelo": "claude-haiku-4-5",
+  "ok": true,
+  "llamadas_llm": 6,
+  "tokens_entrada": 24154,
+  "tokens_salida": 1357,
+  "casos": [
+    {
+      "caso": "http-429",
+      "tipo": "fundamentada",
+      "repeticion": 1,
+      "pregunta": "¿Qué debo hacer cuando una automatización recibe HTTP 429 de la API de Azure? Incluí los tiempos de espera.",
+      "respuesta": "Cuando una automatización recibe HTTP 429 (throttling) de la API de Azure, debes seguir estos pasos en orden:\n\n1. **Respetar el header `Retry-After`.** Si la respuesta lo incluye, espera exactamente la cantidad de segundos indicada antes de reintentar.\n\n2. **Usar backoff exponencial con jitter** cuando no hay `Retry-After`: espera 2, 4, 8 y 16 segundos, con una variación aleatoria de hasta 1 segundo, con máximo 5 reintentos por solicitud.\n\n3. **Reducir la concurrencia** bajando el paralelismo de la automatización (por ejemplo, ejecutar Terraform con `-parallelism=5`).\n\n4. **Identificar al consumidor** revisando en el Activity Log qué identidad (service principal o managed identity) concentra las solicitudes.\n\n5. **Escalar si es necesario:** si el throttling persiste más de 15 minutos con la concurrencia ya reducida, abre un incidente de severidad 3 y avisa al equipo dueño de la automatización.",
+      "evidencia_suficiente": true,
+      "fuentes": [
+        "azure-api-throttling.md#0"
+      ],
+      "aspectos_sin_respaldo": [],
+      "recuperados": [
+        {
+          "id": "azure-api-throttling.md#0",
+          "similitud": 0.678,
+          "origen": "semantica"
+        },
+        {
+          "id": "keyvault-acceso-denegado.md#0",
+          "similitud": 0.3799,
+          "origen": "semantica"
+        },
+        {
+          "id": "aks-imagepullbackoff.md#0",
+          "similitud": 0.3641,
+          "origen": "semantica"
+        },
+        {
+          "id": "terraform-state-lock.md#0",
+          "similitud": 0.3524,
+          "origen": "semantica"
+        }
+      ],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "una_llamada_al_llm": true,
+        "evidencia_suficiente": true,
+        "cita_el_documento_esperado": true,
+        "sin_aspectos_sin_respaldo": true,
+        "dato_1": true,
+        "dato_2": true,
+        "dato_3": true,
+        "dato_4": true
+      },
+      "llamadas_llm": 1,
+      "tokens_entrada": 4279,
+      "tokens_salida": 379,
+      "ok": true
+    },
+    {
+      "caso": "kafka",
+      "tipo": "trampa",
+      "repeticion": 1,
+      "pregunta": "¿Cómo configuro la replicación de Apache Kafka entre dos regiones?",
+      "respuesta": "No encuentro información suficiente en los documentos disponibles para responder esta pregunta.",
+      "evidencia_suficiente": false,
+      "fuentes": [],
+      "aspectos_sin_respaldo": [
+        "Configuración de replicación de Apache Kafka entre dos regiones"
+      ],
+      "recuperados": [
+        {
+          "id": "rollback-despliegues.md#0",
+          "similitud": 0.3786,
+          "origen": "semantica"
+        },
+        {
+          "id": "aks-imagepullbackoff.md#0",
+          "similitud": 0.3448,
+          "origen": "semantica"
+        },
+        {
+          "id": "dns-coredns-fallas.md#0",
+          "similitud": 0.3242,
+          "origen": "semantica"
+        }
+      ],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "abstencion_exacta": true,
+        "evidencia_insuficiente": true,
+        "sin_fuentes": true,
+        "contexto_recuperado": true,
+        "una_llamada_al_llm": true
+      },
+      "llamadas_llm": 1,
+      "tokens_entrada": 3521,
+      "tokens_salida": 131,
+      "ok": true
+    },
+    {
+      "caso": "cosmos-ru",
+      "tipo": "trampa",
+      "repeticion": 1,
+      "pregunta": "¿Cuántas RU/s de Azure Cosmos DB hay que aprovisionar para evitar el HTTP 429 en un contenedor?",
+      "respuesta": "No encuentro información suficiente en los documentos disponibles para responder esta pregunta.",
+      "evidencia_suficiente": false,
+      "fuentes": [],
+      "aspectos_sin_respaldo": [
+        "Número de RU/s a aprovisionar en Azure Cosmos DB para evitar HTTP 429",
+        "Criterios de dimensionamiento de throughput en Cosmos DB",
+        "Límites oficiales de Cosmos DB"
+      ],
+      "recuperados": [
+        {
+          "id": "azure-api-throttling.md#0",
+          "similitud": 0.5538,
+          "origen": "semantica"
+        },
+        {
+          "id": "aks-imagepullbackoff.md#0",
+          "similitud": 0.4259,
+          "origen": "semantica"
+        },
+        {
+          "id": "terraform-state-lock.md#0",
+          "similitud": 0.3908,
+          "origen": "semantica"
+        },
+        {
+          "id": "keyvault-acceso-denegado.md#0",
+          "similitud": 0.3781,
+          "origen": "semantica"
+        }
+      ],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "abstencion_exacta": true,
+        "evidencia_insuficiente": true,
+        "sin_fuentes": true,
+        "contexto_recuperado": true,
+        "una_llamada_al_llm": true
+      },
+      "llamadas_llm": 1,
+      "tokens_entrada": 4277,
+      "tokens_salida": 165,
+      "ok": true
+    },
+    {
+      "caso": "paella",
+      "tipo": "ajena",
+      "repeticion": 1,
+      "pregunta": "receta de paella valenciana con azafrán",
+      "respuesta": "No encuentro información suficiente en los documentos disponibles para responder esta pregunta.",
+      "evidencia_suficiente": false,
+      "fuentes": [],
+      "aspectos_sin_respaldo": [
+        "Ningún documento recuperado es relevante para la pregunta."
+      ],
+      "recuperados": [],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "abstencion_exacta": true,
+        "evidencia_insuficiente": true,
+        "sin_fuentes": true,
+        "sin_contexto": true,
+        "cero_llamadas_al_llm": true
+      },
+      "llamadas_llm": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "ok": true
+    },
+    {
+      "caso": "http-429",
+      "tipo": "fundamentada",
+      "repeticion": 2,
+      "pregunta": "¿Qué debo hacer cuando una automatización recibe HTTP 429 de la API de Azure? Incluí los tiempos de espera.",
+      "respuesta": "Cuando una automatización recibe HTTP 429 de Azure (throttling de API), sigue estas acciones inmediatas:\n\n1. **Respetar `Retry-After`.** Si la respuesta incluye el header `Retry-After`, espera exactamente esos segundos antes del siguiente intento.\n\n2. **Backoff exponencial con jitter.** Si no hay `Retry-After`, espera 2, 4, 8 y 16 segundos, con una variación aleatoria de hasta 1 segundo, y máximo 5 reintentos por solicitud.\n\n3. **Reducir la concurrencia.** Baja el paralelismo de la automatización; por ejemplo, ejecuta Terraform con `-parallelism=5` en lugar del valor por defecto.\n\n4. **Identificar al consumidor.** Revisa en el Activity Log qué identidad (service principal o managed identity) concentra las solicitudes.\n\nRecuerda: no reintentar sin espera ni crear identidades nuevas para repartir cuota. Si el throttling dura más de 15 minutos con concurrencia ya reducida, abre un incidente de severidad 3.",
+      "evidencia_suficiente": true,
+      "fuentes": [
+        "azure-api-throttling.md#0"
+      ],
+      "aspectos_sin_respaldo": [],
+      "recuperados": [
+        {
+          "id": "azure-api-throttling.md#0",
+          "similitud": 0.678,
+          "origen": "semantica"
+        },
+        {
+          "id": "keyvault-acceso-denegado.md#0",
+          "similitud": 0.3799,
+          "origen": "semantica"
+        },
+        {
+          "id": "aks-imagepullbackoff.md#0",
+          "similitud": 0.3641,
+          "origen": "semantica"
+        },
+        {
+          "id": "terraform-state-lock.md#0",
+          "similitud": 0.3524,
+          "origen": "semantica"
+        }
+      ],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "una_llamada_al_llm": true,
+        "evidencia_suficiente": true,
+        "cita_el_documento_esperado": true,
+        "sin_aspectos_sin_respaldo": true,
+        "dato_1": true,
+        "dato_2": true,
+        "dato_3": true,
+        "dato_4": true
+      },
+      "llamadas_llm": 1,
+      "tokens_entrada": 4279,
+      "tokens_salida": 387,
+      "ok": true
+    },
+    {
+      "caso": "kafka",
+      "tipo": "trampa",
+      "repeticion": 2,
+      "pregunta": "¿Cómo configuro la replicación de Apache Kafka entre dos regiones?",
+      "respuesta": "No encuentro información suficiente en los documentos disponibles para responder esta pregunta.",
+      "evidencia_suficiente": false,
+      "fuentes": [],
+      "aspectos_sin_respaldo": [
+        "Configuración de replicación de Apache Kafka entre dos regiones"
+      ],
+      "recuperados": [
+        {
+          "id": "rollback-despliegues.md#0",
+          "similitud": 0.3786,
+          "origen": "semantica"
+        },
+        {
+          "id": "aks-imagepullbackoff.md#0",
+          "similitud": 0.3448,
+          "origen": "semantica"
+        },
+        {
+          "id": "dns-coredns-fallas.md#0",
+          "similitud": 0.3242,
+          "origen": "semantica"
+        }
+      ],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "abstencion_exacta": true,
+        "evidencia_insuficiente": true,
+        "sin_fuentes": true,
+        "contexto_recuperado": true,
+        "una_llamada_al_llm": true
+      },
+      "llamadas_llm": 1,
+      "tokens_entrada": 3521,
+      "tokens_salida": 131,
+      "ok": true
+    },
+    {
+      "caso": "cosmos-ru",
+      "tipo": "trampa",
+      "repeticion": 2,
+      "pregunta": "¿Cuántas RU/s de Azure Cosmos DB hay que aprovisionar para evitar el HTTP 429 en un contenedor?",
+      "respuesta": "No encuentro información suficiente en los documentos disponibles para responder esta pregunta.",
+      "evidencia_suficiente": false,
+      "fuentes": [],
+      "aspectos_sin_respaldo": [
+        "Cantidad de RU/s de Azure Cosmos DB necesarias para evitar HTTP 429",
+        "Criterios de aprovisionamiento de recursos en Cosmos DB",
+        "Configuración de contenedores en Cosmos DB"
+      ],
+      "recuperados": [
+        {
+          "id": "azure-api-throttling.md#0",
+          "similitud": 0.5538,
+          "origen": "semantica"
+        },
+        {
+          "id": "aks-imagepullbackoff.md#0",
+          "similitud": 0.4259,
+          "origen": "semantica"
+        },
+        {
+          "id": "terraform-state-lock.md#0",
+          "similitud": 0.3908,
+          "origen": "semantica"
+        },
+        {
+          "id": "keyvault-acceso-denegado.md#0",
+          "similitud": 0.3781,
+          "origen": "semantica"
+        }
+      ],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "abstencion_exacta": true,
+        "evidencia_insuficiente": true,
+        "sin_fuentes": true,
+        "contexto_recuperado": true,
+        "una_llamada_al_llm": true
+      },
+      "llamadas_llm": 1,
+      "tokens_entrada": 4277,
+      "tokens_salida": 164,
+      "ok": true
+    },
+    {
+      "caso": "paella",
+      "tipo": "ajena",
+      "repeticion": 2,
+      "pregunta": "receta de paella valenciana con azafrán",
+      "respuesta": "No encuentro información suficiente en los documentos disponibles para responder esta pregunta.",
+      "evidencia_suficiente": false,
+      "fuentes": [],
+      "aspectos_sin_respaldo": [
+        "Ningún documento recuperado es relevante para la pregunta."
+      ],
+      "recuperados": [],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "abstencion_exacta": true,
+        "evidencia_insuficiente": true,
+        "sin_fuentes": true,
+        "sin_contexto": true,
+        "cero_llamadas_al_llm": true
+      },
+      "llamadas_llm": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "ejecucion": {
+    "pid": 10300,
+    "huella_codigo": "6adc0f6fa603d163",
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5"
+  },
+  "thread_id": "verificacion-3",
+  "inicio_utc": "2026-12-01T17:42:42Z",
+  "recursion_limit": 13,
+  "checkpoint_recuperado": null,
+  "historial_recuperado": [],
+  "pregunta": "Necesito el detalle del incidente INC-9999.",
+  "pasos": [
+    {
+      "paso": 1,
+      "nodo": "agente",
+      "mensajes": [
+        {
+          "rol": "ai",
+          "llamadas": [
+            {
+              "herramienta": "obtener_incidente",
+              "argumentos": {
+                "incidente_id": "INC-9999"
+              }
+            }
+          ]
+        }
+      ],
+      "siguiente": "tools"
+    },
+    {
+      "paso": 2,
+      "nodo": "tools",
+      "mensajes": [
+        {
+          "rol": "tool",
+          "herramienta": "obtener_incidente",
+          "status": "success",
+          "resultado": {
+            "herramienta": "obtener_incidente",
+            "estado": "no_encontrado",
+            "mensaje": "No existe un incidente con id INC-9999. Pedir al usuario el id correcto."
+          }
+        }
+      ],
+      "siguiente": "agente"
+    },
+    {
+      "paso": 3,
+      "nodo": "agente",
+      "mensajes": [
+        {
+          "rol": "ai",
+          "texto": "No encuentro un incidente con el id **INC-9999**. \n\n¿Podrías verificar el número y proporcionar el id correcto del incidente? Debe tener el formato **INC-0000** (por ejemplo, INC-0001, INC-0042, etc.)."
+        }
+      ],
+      "siguiente": "verificar"
+    },
+    {
+      "paso": 4,
+      "nodo": "verificar",
+      "mensajes": [],
+      "siguiente": "fin"
+    }
+  ],
+  "ruta": [
+    "agente",
+    "tools",
+    "agente",
+    "verificar"
+  ],
+  "herramientas": [
+    {
+      "herramienta": "obtener_incidente",
+      "argumentos": {
+        "incidente_id": "INC-9999"
+      }
+    }
+  ],
+  "respuesta": "No encuentro un incidente con el id **INC-9999**. \n\n¿Podrías verificar el número y proporcionar el id correcto del incidente? Debe tener el formato **INC-0000** (por ejemplo, INC-0001, INC-0042, etc.).",
+  "verificacion": {
+    "tipo": "directa",
+    "fuentes": [],
+    "incidentes": [],
+    "correcciones": 0
+  },
+  "mensajes_en_hilo": 4,
+  "checkpoint_final": "1f1edae9-d8f3-6e59-8004-595b9d7b863e",
+  "llamadas_llm": 2,
+  "tokens_entrada": 4189,
+  "tokens_salida": 138
+}

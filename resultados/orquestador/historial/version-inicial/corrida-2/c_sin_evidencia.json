@@ -1,0 +1,19 @@
+{
+  "ejecucion": {
+    "pid": 42088,
+    "huella_codigo": "83b62a09fe324275",
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5"
+  },
+  "thread_id": "verif6-2",
+  "consulta": "Investigá el incidente INC-1060 hasta la causa y proponé los pasos a seguir, con referencias de runbooks.",
+  "error": "LLMBadRequestError",
+  "llamadas_llm": 18,
+  "llamadas_por_agente": {
+    "supervisor": 5,
+    "investigador": 7,
+    "analista": 6
+  },
+  "tokens_entrada": 82099,
+  "tokens_salida": 5067
+}

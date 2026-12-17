@@ -1,0 +1,56 @@
+{
+  "descripcion": "Golden Set del Módulo 4: cinco preguntas sobre los runbooks de data/ con sus chunks relevantes conocidos.",
+  "k": 5,
+  "granularidad": "chunk",
+  "chunking": {
+    "splitter": "RecursiveCharacterTextSplitter",
+    "tokenizer": "cl100k_base",
+    "chunk_size": 600,
+    "chunk_overlap": 80
+  },
+  "criterio_relevancia": "Un chunk es relevante si contiene información necesaria para responder la pregunta. Las etiquetas se definieron leyendo el contenido de los chunks, antes de cualquier evaluación en vivo, y no se ajustan con los resultados. Cada etiqueta incluye una frase de evidencia que debe aparecer en el chunk; si el chunking cambia y la frase ya no está en ese id, evaluate.py se niega a calcular métricas.",
+  "preguntas": [
+    {
+      "id": "q1",
+      "pregunta": "Un pod se reinicia constantemente y kubectl describe muestra Reason: OOMKilled con exit code 137. ¿Qué significa y qué debo revisar?",
+      "documentos_fuente": ["k8s-crashloopbackoff.md"],
+      "relevantes": [
+        {"chunk_id": "k8s-crashloopbackoff.md#0", "evidencia": "### OOMKilled (exit code 137)"}
+      ]
+    },
+    {
+      "id": "q2",
+      "pregunta": "¿Cómo libero de forma segura un bloqueo huérfano del estado de Terraform (Error acquiring the state lock) y qué no debo hacer?",
+      "documentos_fuente": ["terraform-state-lock.md"],
+      "relevantes": [
+        {"chunk_id": "terraform-state-lock.md#0", "evidencia": "terraform force-unlock <LOCK_ID>"},
+        {"chunk_id": "terraform-state-lock.md#1", "evidencia": "No usar `-lock=false`"}
+      ]
+    },
+    {
+      "id": "q3",
+      "pregunta": "Los pods de AKS quedan en ImagePullBackOff con 401 Unauthorized al descargar la imagen desde Azure Container Registry. ¿Cómo lo soluciono?",
+      "documentos_fuente": ["aks-imagepullbackoff.md"],
+      "relevantes": [
+        {"chunk_id": "aks-imagepullbackoff.md#0", "evidencia": "la identidad del kubelet necesita el rol `AcrPull`"}
+      ]
+    },
+    {
+      "id": "q4",
+      "pregunta": "Una automatización recibe HTTP 429 de la API de Azure. ¿Cuánto tiempo debo esperar y cómo debo reintentar?",
+      "documentos_fuente": ["azure-api-throttling.md"],
+      "relevantes": [
+        {"chunk_id": "azure-api-throttling.md#0", "evidencia": "**Respetar `Retry-After`.**"}
+      ]
+    },
+    {
+      "id": "q5",
+      "pregunta": "Un servicio crítico para clientes se cayó por completo poco después de un despliegue. ¿Qué severidad corresponde y cómo vuelvo a la versión anterior con kubectl?",
+      "documentos_fuente": ["incident-triage.txt", "rollback-despliegues.md"],
+      "relevantes": [
+        {"chunk_id": "incident-triage.txt#0", "evidencia": "SEV1: caída total de un servicio crítico para clientes"},
+        {"chunk_id": "rollback-despliegues.md#0", "evidencia": "kubectl rollout undo deployment/<nombre>"}
+      ]
+    }
+  ]
+}

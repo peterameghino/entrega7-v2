@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.pfx
+id_rsa*
+credentials*.json
+*.tfvars
+kubeconfig*
+.claude/settings.local.json
+.mcp.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# RAG: índice local de ChromaDB (se regenera con python ingestar.py)
+chroma_db/
+
+# Agente: memoria SQLite (con journal/WAL/SHM) y trazas locales
+memoria/
+trazas/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Logs / dumps
+*.log

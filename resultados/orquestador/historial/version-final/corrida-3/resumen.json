@@ -1,0 +1,53 @@
+{
+  "ok": false,
+  "modelos": [
+    "claude-haiku-4-5"
+  ],
+  "huellas_codigo": {
+    "c_sin_evidencia": "3d0fadb926ff9789"
+  },
+  "llamadas_llm": 10,
+  "tokens_entrada": 43008,
+  "tokens_salida": 2846,
+  "llamadas_por_caso": {
+    "c_sin_evidencia": 10
+  },
+  "costo_estimado_usd": 0.0572,
+  "refinamiento_observado": {
+    "c_sin_evidencia": [
+      "investigador"
+    ]
+  },
+  "aserciones_de_la_corrida": {
+    "refinamiento_real_observado": true
+  },
+  "casos": {
+    "c_sin_evidencia": {
+      "ok": false,
+      "aserciones": {
+        "supervisor_decide_con_el_modelo": true,
+        "aportes_atribuidos": true,
+        "investigador_uso_herramientas": true,
+        "terminacion_acotada_sin_agotar_topes": true,
+        "sin_consulta_pendiente": true,
+        "busco_en_los_runbooks": true,
+        "cierre_de_dominio_por_evidencia_insuficiente": false,
+        "el_analista_reconoce_la_insuficiencia": false,
+        "sin_sintesis": true,
+        "respuesta_de_cierre": true
+      }
+    },
+    "a_delegacion": {
+      "ok": false,
+      "aserciones": {
+        "sin_error": false
+      }
+    },
+    "b_reinicio": {
+      "ok": false,
+      "aserciones": {
+        "sin_error": false
+      }
+    }
+  }
+}

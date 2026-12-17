@@ -1,0 +1,366 @@
+{
+  "ejecucion": {
+    "pid": 42992,
+    "huella_codigo": "4e40322bc5c45cb2",
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5"
+  },
+  "thread_id": "verif6-1",
+  "inicio_utc": "2026-12-02T13:53:29Z",
+  "recursion_limit": 24,
+  "checkpoint_recuperado": null,
+  "mensajes_recuperados": 0,
+  "aportes_recuperados": 0,
+  "reanudada": false,
+  "consulta": "Investigá el incidente INC-1042 hasta la causa raíz y proponé los pasos a seguir, con referencias.",
+  "pasos": [
+    {
+      "paso": 1,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 1: investigador — No hay investigación del INC-1042. Se requiere reunir hechos iniciales del incidente y fragmentos de runbooks relevantes para establecer la causa raíz."
+        }
+      ],
+      "decision": {
+        "numero": 1,
+        "propuesta": "investigador",
+        "motivo": "No hay investigación del INC-1042. Se requiere reunir hechos iniciales del incidente y fragmentos de runbooks relevantes para establecer la causa raíz.",
+        "instruccion": "Reúne hechos del incidente INC-1042: síntomas reportados, timestamps, servicios afectados, logs y eventos registrados. Busca runbooks relacionados con la causa aparente.",
+        "destino": "investigador",
+        "regla": null
+      }
+    },
+    {
+      "paso": 2,
+      "nodo": "investigador",
+      "aportes": [
+        {
+          "agente": "investigador",
+          "accion": "investigar",
+          "estado": "ok",
+          "version": 1,
+          "resumen": "ronda 1: 5 llamada(s) (0 con error); nuevos incidentes: INC-1042, INC-1038; nuevos fragmentos: aks-readiness-probe.md#0, cicd-pipeline-failures.md#0, dns-coredns-fallas.md#0, keyvault-acceso-denegado.md#0, terraform-state-lock.md#0"
+        }
+      ],
+      "investigacion": {
+        "version": 1,
+        "llamadas": [
+          {
+            "ronda": 1,
+            "herramienta": "obtener_incidente",
+            "argumentos": {
+              "incidente_id": "INC-1042"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "obtener_incidente",
+            "argumentos": {
+              "incidente_id": "INC-1038"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "readiness probe failed HTTP 503",
+              "limite": 2
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "config-sync no disponible",
+              "limite": 2
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "Key Vault RBAC identidad administrada 403 Forbidden",
+              "limite": 2
+            },
+            "estado": "ok",
+            "codigo_error": null
+          }
+        ],
+        "incidentes": [
+          "INC-1042",
+          "INC-1038"
+        ],
+        "fragmentos": [
+          "aks-readiness-probe.md#0",
+          "cicd-pipeline-failures.md#0",
+          "dns-coredns-fallas.md#0",
+          "keyvault-acceso-denegado.md#0",
+          "terraform-state-lock.md#0"
+        ],
+        "pendientes": [],
+        "notas": "---\n\n## Resumen de la investigación\n\n**Hechos reunidos:**\n\n- **INC-1042** (SEV1, inicio 2026-11-28 14:05 UTC): Las 3 réplicas de `checkout-api` están en estado `Running` pero `READY 0/1`. El Ingress responde 503 porque el endpoint `/health/ready` devuelve 503. La causa es que la dependencia `config-sync` no está disponible.\n  \n- **INC-1038** (SEV2, inicio 2026-11-28 13:58 UTC, relacionado): `config-sync` no puede leer sus secretos desde Key Vault. Error `403 Forbidden` con código `ForbiddenByRbac`. La identidad administrada de `config-sync` tiene solo rol `Reader` sobre el vault `kv-checkout-demo`, insuficiente para leer secretos. El cambio reciente fue la migración del vault de *access policies* a modelo RBAC el 2026-11-28 a las 13:50 UTC.\n\n- **Runbooks encontrados**: `aks-readiness-probe.md` describe que fallos en dependencias remotas (como Key Vault) provocan que `/health/ready` devuelva 503, bloqueando la readiness probe. `keyvault-acceso-denegado.md` documenta que el rol `Reader` no permite leer secretos; se requiere `Key Vault Secrets User`.\n\n**Lo no encontrado**: Instrucciones específicas sobre mitigación de incidentes en cascada (cuando una dependencia caída afecta a múltiples servicios) ni procedimientos para rotar roles en Key Vault durante un incidente activo."
+      }
+    },
+    {
+      "paso": 3,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 2: analista — El investigador completó la ronda 1 con 7 elementos nuevos: INC-1042, INC-1038, y 5 fragmentos de runbooks (aks-readiness-probe, cicd-pipeline-failures, dns-coredns-fallas, keyvault-acceso-denegado, terraform-state-lock). Hay evidencia suficiente para diagnosticar. Pasar a analista para producir diagnóstico con observaciones literales, hipótesis y pasos citados."
+        }
+      ],
+      "decision": {
+        "numero": 2,
+        "propuesta": "analista",
+        "motivo": "El investigador completó la ronda 1 con 7 elementos nuevos: INC-1042, INC-1038, y 5 fragmentos de runbooks (aks-readiness-probe, cicd-pipeline-failures, dns-coredns-fallas, keyvault-acceso-denegado, terraform-state-lock). Hay evidencia suficiente para diagnosticar. Pasar a analista para producir diagnóstico con observaciones literales, hipótesis y pasos citados.",
+        "instruccion": "Analizar INC-1042 e INC-1038 con los 5 fragmentos de runbooks. Producir diagnóstico: causas literales, hipótesis conectadas a síntomas exactos, pasos de remediación citando runbooks y observaciones del incidente.",
+        "destino": "analista",
+        "regla": null
+      }
+    },
+    {
+      "paso": 4,
+      "nodo": "analista",
+      "aportes": [
+        {
+          "agente": "analista",
+          "accion": "analizar",
+          "estado": "fallo",
+          "version": null,
+          "resumen": "no entregó un diagnóstico válido dentro de su presupuesto (llamadas: cronologia:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, entregar_diagnostico:error)"
+        }
+      ]
+    },
+    {
+      "paso": 5,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 3: analista — El investigador completó ronda 1 con 7 elementos: INC-1042, INC-1038 y 5 fragmentos de runbooks (aks-readiness-probe, cicd-pipeline-failures, dns-coredns-fallas, keyvault-acceso-denegado, terraform-state-lock). Hay evidencia suficiente para diagnosticar la causa raíz."
+        }
+      ],
+      "decision": {
+        "numero": 3,
+        "propuesta": "analista",
+        "motivo": "El investigador completó ronda 1 con 7 elementos: INC-1042, INC-1038 y 5 fragmentos de runbooks (aks-readiness-probe, cicd-pipeline-failures, dns-coredns-fallas, keyvault-acceso-denegado, terraform-state-lock). Hay evidencia suficiente para diagnosticar la causa raíz.",
+        "instruccion": "Analiza INC-1042 e INC-1038 con los 5 fragmentos de runbooks. Produce diagnóstico literal (observaciones del incidente, hipótesis de causa raíz, pasos de remediación citados en runbooks).",
+        "destino": "analista",
+        "regla": null
+      }
+    },
+    {
+      "paso": 6,
+      "nodo": "analista",
+      "aportes": [
+        {
+          "agente": "analista",
+          "accion": "analizar",
+          "estado": "fallo",
+          "version": null,
+          "resumen": "no entregó un diagnóstico válido dentro de su presupuesto (llamadas: cronologia:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, entregar_diagnostico:error, entregar_diagnostico:error)"
+        }
+      ]
+    },
+    {
+      "paso": 7,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 4: cierre — El analista ha fallado 2 veces en procesar la investigación completa (INC-1042, INC-1038, y 5 fragmentos de runbooks). Sin diagnóstico válido y sin poder reasignar al analista, no hay ruta hacia la síntesis. Se cierra sin diagnóstico validado."
+        }
+      ],
+      "decision": {
+        "numero": 4,
+        "propuesta": "cierre",
+        "motivo": "El analista ha fallado 2 veces en procesar la investigación completa (INC-1042, INC-1038, y 5 fragmentos de runbooks). Sin diagnóstico válido y sin poder reasignar al analista, no hay ruta hacia la síntesis. Se cierra sin diagnóstico validado.",
+        "instruccion": "",
+        "destino": "cierre",
+        "regla": null
+      }
+    },
+    {
+      "paso": 8,
+      "nodo": "cierre",
+      "aportes": [
+        {
+          "agente": "cierre",
+          "accion": "cerrar",
+          "estado": "ok",
+          "version": null,
+          "resumen": "evidencia_insuficiente: El analista ha fallado 2 veces en procesar la investigación completa (INC-1042, INC-1038, y 5 fragmentos de runbooks). Sin diagnóstico válido y sin poder reasignar al analista, no hay ruta hacia la síntesis. Se cierra sin diagnóstico validado."
+        }
+      ],
+      "resultado": {
+        "tipo": "evidencia_insuficiente",
+        "motivo": "El analista ha fallado 2 veces en procesar la investigación completa (INC-1042, INC-1038, y 5 fragmentos de runbooks). Sin diagnóstico válido y sin poder reasignar al analista, no hay ruta hacia la síntesis. Se cierra sin diagnóstico validado.",
+        "fuentes": [],
+        "incidentes": [
+          "INC-1042",
+          "INC-1038"
+        ],
+        "investigacion_version": 1,
+        "diagnostico_version": null,
+        "resumen_descartado": false
+      }
+    }
+  ],
+  "consulta_id": "c1",
+  "ruta": [
+    "supervisor",
+    "investigador",
+    "supervisor",
+    "analista",
+    "supervisor",
+    "analista",
+    "supervisor",
+    "cierre"
+  ],
+  "decisiones": [
+    {
+      "numero": 1,
+      "propuesta": "investigador",
+      "motivo": "No hay investigación del INC-1042. Se requiere reunir hechos iniciales del incidente y fragmentos de runbooks relevantes para establecer la causa raíz.",
+      "instruccion": "Reúne hechos del incidente INC-1042: síntomas reportados, timestamps, servicios afectados, logs y eventos registrados. Busca runbooks relacionados con la causa aparente.",
+      "destino": "investigador",
+      "regla": null
+    },
+    {
+      "numero": 2,
+      "propuesta": "analista",
+      "motivo": "El investigador completó la ronda 1 con 7 elementos nuevos: INC-1042, INC-1038, y 5 fragmentos de runbooks (aks-readiness-probe, cicd-pipeline-failures, dns-coredns-fallas, keyvault-acceso-denegado, terraform-state-lock). Hay evidencia suficiente para diagnosticar. Pasar a analista para producir diagnóstico con observaciones literales, hipótesis y pasos citados.",
+      "instruccion": "Analizar INC-1042 e INC-1038 con los 5 fragmentos de runbooks. Producir diagnóstico: causas literales, hipótesis conectadas a síntomas exactos, pasos de remediación citando runbooks y observaciones del incidente.",
+      "destino": "analista",
+      "regla": null
+    },
+    {
+      "numero": 3,
+      "propuesta": "analista",
+      "motivo": "El investigador completó ronda 1 con 7 elementos: INC-1042, INC-1038 y 5 fragmentos de runbooks (aks-readiness-probe, cicd-pipeline-failures, dns-coredns-fallas, keyvault-acceso-denegado, terraform-state-lock). Hay evidencia suficiente para diagnosticar la causa raíz.",
+      "instruccion": "Analiza INC-1042 e INC-1038 con los 5 fragmentos de runbooks. Produce diagnóstico literal (observaciones del incidente, hipótesis de causa raíz, pasos de remediación citados en runbooks).",
+      "destino": "analista",
+      "regla": null
+    },
+    {
+      "numero": 4,
+      "propuesta": "cierre",
+      "motivo": "El analista ha fallado 2 veces en procesar la investigación completa (INC-1042, INC-1038, y 5 fragmentos de runbooks). Sin diagnóstico válido y sin poder reasignar al analista, no hay ruta hacia la síntesis. Se cierra sin diagnóstico validado.",
+      "instruccion": "",
+      "destino": "cierre",
+      "regla": null
+    }
+  ],
+  "contribuciones": [
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 1: investigador — No hay investigación del INC-1042. Se requiere reunir hechos iniciales del incidente y fragmentos de runbooks relevantes para establecer la causa raíz."
+    },
+    {
+      "agente": "investigador",
+      "consulta_id": "c1",
+      "accion": "investigar",
+      "estado": "ok",
+      "version": 1,
+      "resumen": "ronda 1: 5 llamada(s) (0 con error); nuevos incidentes: INC-1042, INC-1038; nuevos fragmentos: aks-readiness-probe.md#0, cicd-pipeline-failures.md#0, dns-coredns-fallas.md#0, keyvault-acceso-denegado.md#0, terraform-state-lock.md#0"
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 2: analista — El investigador completó la ronda 1 con 7 elementos nuevos: INC-1042, INC-1038, y 5 fragmentos de runbooks (aks-readiness-probe, cicd-pipeline-failures, dns-coredns-fallas, keyvault-acceso-denegado, terraform-state-lock). Hay evidencia suficiente para diagnosticar. Pasar a analista para producir diagnóstico con observaciones literales, hipótesis y pasos citados."
+    },
+    {
+      "agente": "analista",
+      "consulta_id": "c1",
+      "accion": "analizar",
+      "estado": "fallo",
+      "version": null,
+      "resumen": "no entregó un diagnóstico válido dentro de su presupuesto (llamadas: cronologia:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, entregar_diagnostico:error)"
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 3: analista — El investigador completó ronda 1 con 7 elementos: INC-1042, INC-1038 y 5 fragmentos de runbooks (aks-readiness-probe, cicd-pipeline-failures, dns-coredns-fallas, keyvault-acceso-denegado, terraform-state-lock). Hay evidencia suficiente para diagnosticar la causa raíz."
+    },
+    {
+      "agente": "analista",
+      "consulta_id": "c1",
+      "accion": "analizar",
+      "estado": "fallo",
+      "version": null,
+      "resumen": "no entregó un diagnóstico válido dentro de su presupuesto (llamadas: cronologia:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:ok, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, verificar_cita:error, entregar_diagnostico:error, entregar_diagnostico:error)"
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 4: cierre — El analista ha fallado 2 veces en procesar la investigación completa (INC-1042, INC-1038, y 5 fragmentos de runbooks). Sin diagnóstico válido y sin poder reasignar al analista, no hay ruta hacia la síntesis. Se cierra sin diagnóstico validado."
+    },
+    {
+      "agente": "cierre",
+      "consulta_id": "c1",
+      "accion": "cerrar",
+      "estado": "ok",
+      "version": null,
+      "resumen": "evidencia_insuficiente: El analista ha fallado 2 veces en procesar la investigación completa (INC-1042, INC-1038, y 5 fragmentos de runbooks). Sin diagnóstico válido y sin poder reasignar al analista, no hay ruta hacia la síntesis. Se cierra sin diagnóstico validado."
+    }
+  ],
+  "respuesta": "No hay evidencia suficiente para dar un diagnóstico validado de esta consulta.\n\nMotivo: El analista ha fallado 2 veces en procesar la investigación completa (INC-1042, INC-1038, y 5 fragmentos de runbooks). Sin diagnóstico válido y sin poder reasignar al analista, no hay ruta hacia la síntesis. Se cierra sin diagnóstico validado.\nEvidencia reunida: INC-1042, INC-1038, aks-readiness-probe.md#0, cicd-pipeline-failures.md#0, dns-coredns-fallas.md#0, keyvault-acceso-denegado.md#0, terraform-state-lock.md#0. Puede consultarse, pero no alcanzó para un diagnóstico aprobado.",
+  "resultado": {
+    "tipo": "evidencia_insuficiente",
+    "motivo": "El analista ha fallado 2 veces en procesar la investigación completa (INC-1042, INC-1038, y 5 fragmentos de runbooks). Sin diagnóstico válido y sin poder reasignar al analista, no hay ruta hacia la síntesis. Se cierra sin diagnóstico validado.",
+    "fuentes": [],
+    "incidentes": [
+      "INC-1042",
+      "INC-1038"
+    ],
+    "investigacion_version": 1,
+    "diagnostico_version": null,
+    "resumen_descartado": false
+  },
+  "mensajes_en_hilo": 2,
+  "checkpoint_final": "1f1ee57e-eb32-6be5-8008-913bc0762fe7",
+  "llamadas_llm": 16,
+  "llamadas_por_agente": {
+    "supervisor": 4,
+    "investigador": 4,
+    "analista": 8
+  },
+  "tokens_entrada": 95931,
+  "tokens_salida": 7271
+}

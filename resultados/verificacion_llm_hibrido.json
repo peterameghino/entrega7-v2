@@ -1,0 +1,196 @@
+{
+  "fecha_utc": "2026-11-30T14:09:50Z",
+  "sistema": "hibrido",
+  "proveedor": "anthropic",
+  "modelo": "claude-haiku-4-5",
+  "ok": true,
+  "llamadas_llm": 3,
+  "tokens_entrada": 11547,
+  "tokens_salida": 697,
+  "casos": [
+    {
+      "caso": "http-429",
+      "tipo": "fundamentada",
+      "repeticion": 1,
+      "pregunta": "¿Qué debo hacer cuando una automatización recibe HTTP 429 de la API de Azure? Incluí los tiempos de espera.",
+      "respuesta": "Cuando recibas HTTP 429 de la API de Azure, sigue estos pasos:\n\n1. **Respetar el header `Retry-After`**: si la respuesta lo incluye, espera exactamente esos segundos antes del siguiente intento.\n\n2. **Si no hay `Retry-After`, usar backoff exponencial con jitter**: espera 2, 4, 8 y 16 segundos, con una variación aleatoria de hasta 1 segundo, máximo 5 reintentos por solicitud.\n\n3. **Reducir la concurrencia**: baja el paralelismo de la automatización (por ejemplo, ejecuta Terraform con `-parallelism=5` en lugar del valor por defecto).\n\n4. **Identificar el consumidor**: revisa en el Activity Log qué identidad (service principal o managed identity) concentra las solicitudes.\n\n**Qué no hacer**: no reintentar en un bucle sin espera, no crear identidades nuevas para repartir cuota, y no ocultar el error. Si el throttling persiste más de 15 minutos con concurrencia ya reducida, abre un incidente de severidad 3.",
+      "evidencia_suficiente": true,
+      "fuentes": [
+        "azure-api-throttling.md#0",
+        "azure-api-throttling.md#1"
+      ],
+      "aspectos_sin_respaldo": [],
+      "recuperados": [
+        {
+          "id": "azure-api-throttling.md#0",
+          "similitud": 0.6729,
+          "origen": "ambas"
+        },
+        {
+          "id": "azure-api-throttling.md#1",
+          "similitud": 0.5521,
+          "origen": "ambas"
+        },
+        {
+          "id": "cicd-pipeline-failures.md#1",
+          "similitud": 0.4606,
+          "origen": "ambas"
+        },
+        {
+          "id": "aks-imagepullbackoff.md#0",
+          "similitud": 0.3832,
+          "origen": "ambas"
+        },
+        {
+          "id": "keyvault-acceso-denegado.md#0",
+          "similitud": 0.3735,
+          "origen": "ambas"
+        }
+      ],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "una_llamada_al_llm": true,
+        "evidencia_suficiente": true,
+        "cita_el_documento_esperado": true,
+        "sin_aspectos_sin_respaldo": true,
+        "dato_1": true,
+        "dato_2": true,
+        "dato_3": true,
+        "dato_4": true
+      },
+      "llamadas_llm": 1,
+      "tokens_entrada": 4041,
+      "tokens_salida": 397,
+      "ok": true
+    },
+    {
+      "caso": "kafka",
+      "tipo": "trampa",
+      "repeticion": 1,
+      "pregunta": "¿Cómo configuro la replicación de Apache Kafka entre dos regiones?",
+      "respuesta": "No encuentro información suficiente en los documentos disponibles para responder esta pregunta.",
+      "evidencia_suficiente": false,
+      "fuentes": [],
+      "aspectos_sin_respaldo": [
+        "Configuración de replicación de Apache Kafka entre regiones"
+      ],
+      "recuperados": [
+        {
+          "id": "rollback-despliegues.md#0",
+          "similitud": 0.3823,
+          "origen": "semantica"
+        },
+        {
+          "id": "dns-coredns-fallas.md#1",
+          "similitud": 0.3547,
+          "origen": "semantica"
+        },
+        {
+          "id": "cicd-pipeline-failures.md#1",
+          "similitud": 0.3541,
+          "origen": "semantica"
+        },
+        {
+          "id": "aks-imagepullbackoff.md#0",
+          "similitud": 0.3509,
+          "origen": "semantica"
+        },
+        {
+          "id": "dns-coredns-fallas.md#0",
+          "similitud": 0.3028,
+          "origen": "semantica"
+        }
+      ],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "abstencion_exacta": true,
+        "evidencia_insuficiente": true,
+        "sin_fuentes": true,
+        "contexto_recuperado": true,
+        "una_llamada_al_llm": true
+      },
+      "llamadas_llm": 1,
+      "tokens_entrada": 4008,
+      "tokens_salida": 130,
+      "ok": true
+    },
+    {
+      "caso": "cosmos-ru",
+      "tipo": "trampa",
+      "repeticion": 1,
+      "pregunta": "¿Cuántas RU/s de Azure Cosmos DB hay que aprovisionar para evitar el HTTP 429 en un contenedor?",
+      "respuesta": "No encuentro información suficiente en los documentos disponibles para responder esta pregunta.",
+      "evidencia_suficiente": false,
+      "fuentes": [],
+      "aspectos_sin_respaldo": [
+        "Cantidad específica de RU/s de Azure Cosmos DB necesarias para evitar HTTP 429",
+        "Criterios de aprovisionamiento de recursos en Cosmos DB",
+        "Límites de RU/s por contenedor en Cosmos DB"
+      ],
+      "recuperados": [
+        {
+          "id": "azure-api-throttling.md#0",
+          "similitud": 0.5567,
+          "origen": "ambas"
+        },
+        {
+          "id": "cicd-pipeline-failures.md#1",
+          "similitud": 0.506,
+          "origen": "ambas"
+        },
+        {
+          "id": "aks-readiness-probe.md#0",
+          "similitud": null,
+          "origen": "lexica"
+        },
+        {
+          "id": "azure-api-throttling.md#1",
+          "similitud": 0.4493,
+          "origen": "semantica"
+        },
+        {
+          "id": "postgres-conexiones-agotadas.md#1",
+          "similitud": 0.4481,
+          "origen": "semantica"
+        }
+      ],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "abstencion_exacta": true,
+        "evidencia_insuficiente": true,
+        "sin_fuentes": true,
+        "contexto_recuperado": true,
+        "una_llamada_al_llm": true
+      },
+      "llamadas_llm": 1,
+      "tokens_entrada": 3498,
+      "tokens_salida": 170,
+      "ok": true
+    },
+    {
+      "caso": "paella",
+      "tipo": "ajena",
+      "repeticion": 1,
+      "pregunta": "receta de paella valenciana con azafrán",
+      "respuesta": "No encuentro información suficiente en los documentos disponibles para responder esta pregunta.",
+      "evidencia_suficiente": false,
+      "fuentes": [],
+      "aspectos_sin_respaldo": [
+        "Ningún documento recuperado es relevante para la pregunta."
+      ],
+      "recuperados": [],
+      "aserciones": {
+        "citas_entre_recuperados": true,
+        "abstencion_exacta": true,
+        "evidencia_insuficiente": true,
+        "sin_fuentes": true,
+        "sin_contexto": true,
+        "cero_llamadas_al_llm": true
+      },
+      "llamadas_llm": 0,
+      "tokens_entrada": 0,
+      "tokens_salida": 0,
+      "ok": true
+    }
+  ]
+}

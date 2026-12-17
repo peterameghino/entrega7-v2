@@ -1,0 +1,34 @@
+# Versiones verificadas de todo el árbol de dependencias (directas y transitivas): ver constraints.txt.
+-c constraints.txt
+openai>=3.44,<4
+anthropic>=2.4,<3
+pydantic>=2.14,<3
+python-dotenv>=1.2,<2
+langchain-core>=1.7.7,<2
+langchain-openai>=1.7.4,<2
+langchain-anthropic>=1.7.10,<2
+chromadb>=1.5.9,<2
+fastembed>=0.9.1,<0.10
+tiktoken>=0.13,<1
+# Módulo 5: grafo de estados y memoria persistente en SQLite
+langgraph>=1.2.25,<2
+langgraph-checkpoint-sqlite>=3.1.3,<4
+aiosqlite>=0.22.1,<0.23  # conexión explícita de AsyncSqliteSaver (ya es su dependencia)
+# Módulo 4: Pinecone Serverless (SDK nativo), chunking recursivo y recuperación híbrida
+pinecone>=10.3,<11
+langchain-text-splitters>=1.2,<2
+langchain-classic>=1.1,<2  # EnsembleRetriever
+langchain-community>=0.4.2,<0.5  # BM25Retriever (paquete en retiro; ver README, riesgos)
+rank-bm25>=0.2.2,<0.3  # implementación BM25 que usa BM25Retriever
+# Módulo 7: API asíncrona, cola y checkpoints en Redis, trazas hacia Phoenix local
+fastapi>=0.165,<1
+uvicorn>=0.55,<1
+redis>=8.2,<9
+langgraph-checkpoint-redis>=0.6,<0.7  # AsyncRedisSaver (requiere Redis 8+ o Redis Stack: JSON + Query Engine)
+arize-phoenix-otel>=0.17.3,<0.18  # register(): exportador OTLP hacia Phoenix (sin el servidor)
+openinference-instrumentation-langchain>=0.1.90,<0.2  # spans de LangGraph/LangChain (única fuente de spans LLM)
+# OpenTelemetry 1.46.0 cambió la firma de get_logger (cambio incompatible) y FastAPI 0.165.x todavía la llama con
+# argumentos posicionales: cada request a la API falla con TypeError. El techo se quita cuando una versión de FastAPI
+# use la API nueva y los tests pasen con OpenTelemetry >= 1.46. La API y el SDK van siempre en la misma versión.
+opentelemetry-api>=1.45.3,<1.46
+opentelemetry-sdk>=1.45.3,<1.46

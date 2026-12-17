@@ -1,0 +1,101 @@
+[project]
+name = "unified-async-llm-client"
+version = "0.1.0"
+description = "Unified async LLM client, validated LCEL extraction pipeline, local RAG, hybrid Pinecone/BM25 RAG, a LangGraph incident agent and a multi-agent orchestrator (Coderhouse AI Engineering)."
+readme = "README.md"
+requires-python = ">=3.12"
+# Runtime and development dependencies are installed from requirements*.txt.
+# This file holds project metadata and tool configuration only; the project is
+# run from source and is not built or published as a package.
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = [".worktrees"]
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "F",     # pyflakes
+    "I",     # isort
+    "B",     # flake8-bugbear
+    "UP",    # pyupgrade
+    "SIM",   # flake8-simplify
+    "ASYNC", # flake8-async
+    "RUF",   # ruff-specific rules
+]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "agent",
+    "app",
+    "agente",
+    "agents",
+    "clients",
+    "comparar_pesos",
+    "config",
+    "consultar_hibrido",
+    "ejemplo_extraccion",
+    "ejemplo_rag",
+    "errors",
+    "evaluate",
+    "extraction",
+    "graph",
+    "ingestar",
+    "ingestar_pinecone",
+    "llm_manager",
+    "main",
+    "orquestador",
+    "prueba_carga",
+    "rag",
+    "schemas",
+    "state",
+    "verificar_agente",
+    "verificar_llm",
+    "verificar_orquestador",
+]
+
+[tool.mypy]
+# Application code only: tests use duck-typed SDK fakes that add noise without value.
+python_version = "3.12"
+files = [
+    "agent",
+    "app",
+    "prueba_carga.py",
+    "agente.py",
+    "verificar_agente.py",
+    "agents",
+    "graph.py",
+    "orquestador.py",
+    "state.py",
+    "verificar_orquestador.py",
+    "clients",
+    "comparar_pesos.py",
+    "config.py",
+    "consultar_hibrido.py",
+    "ejemplo_extraccion.py",
+    "ejemplo_rag.py",
+    "errors.py",
+    "evaluate.py",
+    "extraction",
+    "ingestar.py",
+    "ingestar_pinecone.py",
+    "llm_manager.py",
+    "main.py",
+    "rag",
+    "schemas.py",
+    "verificar_llm.py",
+]
+plugins = ["pydantic.mypy"]
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_reexport = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+norecursedirs = [".worktrees", ".venv", ".git"]

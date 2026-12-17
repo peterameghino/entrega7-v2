@@ -1,0 +1,61 @@
+{
+  "ok": false,
+  "modelos": [
+    "claude-haiku-4-5"
+  ],
+  "huellas_codigo": {
+    "a_delegacion": "83b62a09fe324275",
+    "b_reinicio": "83b62a09fe324275",
+    "c_sin_evidencia": "83b62a09fe324275"
+  },
+  "llamadas_llm": 30,
+  "tokens_entrada": 137937,
+  "tokens_salida": 9484,
+  "llamadas_por_caso": {
+    "a_delegacion": 12,
+    "b_reinicio": 0,
+    "c_sin_evidencia": 18
+  },
+  "costo_estimado_usd": 0.1854,
+  "refinamiento_observado": {
+    "a_delegacion": []
+  },
+  "casos": {
+    "a_delegacion": {
+      "ok": true,
+      "aserciones": {
+        "supervisor_decide_con_el_modelo": true,
+        "aportes_atribuidos": true,
+        "investigador_uso_herramientas": true,
+        "terminacion_acotada": true,
+        "ambos_especialistas_aportan": true,
+        "busca_runbooks": true,
+        "analista_usa_sus_herramientas": true,
+        "validado_antes_de_sintetizar": true,
+        "respuesta_validada": true,
+        "cita_el_runbook_de_la_causa": true,
+        "contiene_el_rol_del_runbook": true,
+        "estructura_y_hechos_literales": true,
+        "comandos_en_las_fuentes": true,
+        "no_afirma_cambios_no_observados": true
+      }
+    },
+    "b_reinicio": {
+      "ok": true,
+      "aserciones": {
+        "otro_proceso": true,
+        "mismo_checkpoint_que_a": true,
+        "recupera_pregunta_y_respuesta": true,
+        "recupera_los_aportes": true,
+        "sin_consulta_pendiente": true,
+        "sin_llamadas_al_llm": true
+      }
+    },
+    "c_sin_evidencia": {
+      "ok": false,
+      "aserciones": {
+        "sin_error": false
+      }
+    }
+  }
+}

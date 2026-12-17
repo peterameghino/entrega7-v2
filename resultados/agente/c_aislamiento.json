@@ -1,0 +1,50 @@
+{
+  "ejecucion": {
+    "pid": 28932,
+    "huella_codigo": "6adc0f6fa603d163",
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5"
+  },
+  "thread_id": "verificacion-2",
+  "inicio_utc": "2026-12-01T17:42:38Z",
+  "recursion_limit": 13,
+  "checkpoint_recuperado": null,
+  "historial_recuperado": [],
+  "pregunta": "Sin investigar: ¿qué incidente estábamos viendo en esta conversación?",
+  "pasos": [
+    {
+      "paso": 1,
+      "nodo": "agente",
+      "mensajes": [
+        {
+          "rol": "ai",
+          "texto": "No hemos consultado ningún incidente en esta conversación. Es el primer mensaje que recibo de ti. \n\n¿Hay algún incidente específico que quieras que investigue? Si tienes el ID (formato INC-0000), puedo traer sus detalles."
+        }
+      ],
+      "siguiente": "verificar"
+    },
+    {
+      "paso": 2,
+      "nodo": "verificar",
+      "mensajes": [],
+      "siguiente": "fin"
+    }
+  ],
+  "ruta": [
+    "agente",
+    "verificar"
+  ],
+  "herramientas": [],
+  "respuesta": "No hemos consultado ningún incidente en esta conversación. Es el primer mensaje que recibo de ti. \n\n¿Hay algún incidente específico que quieras que investigue? Si tienes el ID (formato INC-0000), puedo traer sus detalles.",
+  "verificacion": {
+    "tipo": "directa",
+    "fuentes": [],
+    "incidentes": [],
+    "correcciones": 0
+  },
+  "mensajes_en_hilo": 2,
+  "checkpoint_final": "1f1edae9-a577-6a46-8002-a3c7c73b90b3",
+  "llamadas_llm": 1,
+  "tokens_entrada": 2033,
+  "tokens_salida": 69
+}

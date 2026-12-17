@@ -1,0 +1,107 @@
+{
+  "descripcion": "Interrupción controlada de Redis con el worker, el checkpointer y la API reales",
+  "modelo": "SIMULADO (equipo guionado de los tests, sin proveedor ni costo)",
+  "inicio": "2026-12-02T21:41:18.656+00:00",
+  "fin": "2026-12-02T21:41:41.057+00:00",
+  "redis": "8.2.11",
+  "contenedor": "m7-redis-interrupcion",
+  "A_corte_mientras_responde_el_modelo": {
+    "corte": {
+      "detenido_en": "2026-12-02T21:41:18.746+00:00",
+      "detencion_s": 0.5,
+      "vuelta_en": "2026-12-02T21:41:20.633+00:00",
+      "sin_redis_s": 1.89
+    },
+    "tarea": {
+      "job_id": "008bc63a81a14874a4d83b0b3bd82508",
+      "estado": "DONE",
+      "error": null,
+      "diagnostico": "validada",
+      "llamadas_llm": 11,
+      "tokens": [
+        1100,
+        220
+      ],
+      "transiciones": [
+        "PENDING",
+        "RUNNING",
+        "DONE"
+      ]
+    },
+    "checkpoints": 13
+  },
+  "B_corte_que_alcanza_un_checkpoint": {
+    "corte": {
+      "detenido_en": "2026-12-02T21:41:31.515+00:00",
+      "detencion_s": 0.62,
+      "durante": {
+        "health": 503,
+        "post_tasks": 503,
+        "post_tasks_detalle": {
+          "detail": "Redis no está disponible"
+        },
+        "respuesta_api_s": 2.03
+      },
+      "vuelta_en": "2026-12-02T21:41:40.554+00:00",
+      "sin_redis_s": 9.03
+    },
+    "antes_del_corte": {
+      "checkpoints": 5,
+      "llamadas_llm": 2
+    },
+    "tarea": {
+      "job_id": "dd527a553bdd47a38b832202a618cedd",
+      "estado": "FAILED",
+      "error": {
+        "tipo": "RedisNoDisponible",
+        "mensaje": "Se perdió la conexión con Redis durante la tarea; no se reintenta sola porque repetiría llamadas."
+      },
+      "diagnostico": null,
+      "llamadas_llm": 5,
+      "tokens": [
+        500,
+        100
+      ],
+      "transiciones": [
+        "PENDING",
+        "RUNNING",
+        "FAILED"
+      ]
+    },
+    "checkpoints_despues": 5,
+    "efecto": null,
+    "mensajes_sin_liberar": 0,
+    "tareas_del_worker_vivas": [
+      "consumidor-0",
+      "latido"
+    ],
+    "latido_vigente": true
+  },
+  "C_despues_de_la_vuelta": {
+    "health": 200,
+    "post_tasks": 202,
+    "tarea_nueva": {
+      "job_id": "edc2e7f6d2e14dfa9832152ce24af3b0",
+      "estado": "DONE",
+      "error": null,
+      "diagnostico": "validada",
+      "llamadas_llm": 11,
+      "tokens": [
+        1100,
+        220
+      ],
+      "transiciones": [
+        "PENDING",
+        "RUNNING",
+        "DONE"
+      ]
+    }
+  },
+  "registro_del_worker": [
+    "WARNING latido de w-interrupcion: Redis no responde (ConnectionError)",
+    "WARNING latido de w-interrupcion: Redis no responde (ConnectionError)",
+    "ERROR tarea dd527a553bdd47a38b832202a618cedd terminó en FAILED: RedisNoDisponible: Se perdió la conexión con Redis durante la tarea; no se reintenta sola porque repetiría llamadas.",
+    "WARNING Redis no responde al guardar el error; nuevo intento en 0.1 s",
+    "WARNING latido de w-interrupcion: Redis no responde (ConnectionError)"
+  ]
+}

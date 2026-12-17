@@ -1,0 +1,171 @@
+{
+ "proyecto_phoenix": "devops-agent-m7-carga",
+ "fuente": "API REST local de Phoenix (/v1/projects/{proyecto}/spans), resumida por traza",
+ "trazas": [
+  {
+   "trace_id": "7fa4a6ec0cc7759bd8b155493c150143",
+   "spans": 260,
+   "raiz": [
+    "tarea.ejecucion"
+   ],
+   "job": "b23281a347c248148d3f30de39722a25",
+   "sesiones": [
+    "b23281a347c248148d3f30de39722a25"
+   ],
+   "llm_spans": 21,
+   "llm_errores": 0,
+   "tokens_prompt": 108981,
+   "tokens_completion": 8266,
+   "modelos": [
+    "claude-haiku-4-5-20251001"
+   ],
+   "proveedores": [
+    "anthropic"
+   ],
+   "kinds": {
+    "AGENT": 1,
+    "CHAIN": 197,
+    "TOOL": 29,
+    "LLM": 21,
+    "RETRIEVER": 6,
+    "EMBEDDING": 6
+   },
+   "inicio": "2026-12-02T20:59:17.600149+00:00",
+   "fin": "2026-12-02T21:00:48.805062+00:00"
+  },
+  {
+   "trace_id": "8ab8e139bfdebe0fb0e343cd8ef219a0",
+   "spans": 169,
+   "raiz": [
+    "tarea.ejecucion"
+   ],
+   "job": "4070cfdacdd0492ebae2c00a8b870e69",
+   "sesiones": [
+    "4070cfdacdd0492ebae2c00a8b870e69"
+   ],
+   "llm_spans": 13,
+   "llm_errores": 0,
+   "tokens_prompt": 49654,
+   "tokens_completion": 5635,
+   "modelos": [
+    "claude-haiku-4-5-20251001"
+   ],
+   "proveedores": [
+    "anthropic"
+   ],
+   "kinds": {
+    "AGENT": 1,
+    "CHAIN": 134,
+    "LLM": 13,
+    "TOOL": 15,
+    "RETRIEVER": 3,
+    "EMBEDDING": 3
+   },
+   "inicio": "2026-12-02T20:59:17.613598+00:00",
+   "fin": "2026-12-02T21:00:16.433902+00:00"
+  },
+  {
+   "trace_id": "4c993d4c95d76357657ccacbb3c55575",
+   "spans": 190,
+   "raiz": [
+    "tarea.ejecucion"
+   ],
+   "job": "ada848031cca4a5284e3820ab4e67232",
+   "sesiones": [
+    "ada848031cca4a5284e3820ab4e67232"
+   ],
+   "llm_spans": 15,
+   "llm_errores": 0,
+   "tokens_prompt": 73239,
+   "tokens_completion": 5539,
+   "modelos": [
+    "claude-haiku-4-5-20251001"
+   ],
+   "proveedores": [
+    "anthropic"
+   ],
+   "kinds": {
+    "AGENT": 1,
+    "CHAIN": 148,
+    "LLM": 15,
+    "TOOL": 20,
+    "RETRIEVER": 3,
+    "EMBEDDING": 3
+   },
+   "inicio": "2026-12-02T20:59:17.622159+00:00",
+   "fin": "2026-12-02T21:00:15.462828+00:00"
+  },
+  {
+   "trace_id": "53e1a80c8b55d99093ee8df98371f74b",
+   "spans": 207,
+   "raiz": [
+    "tarea.ejecucion"
+   ],
+   "job": "48dd78f8f2174c72a20444226963c484",
+   "sesiones": [
+    "48dd78f8f2174c72a20444226963c484"
+   ],
+   "llm_spans": 16,
+   "llm_errores": 0,
+   "tokens_prompt": 94770,
+   "tokens_completion": 4642,
+   "modelos": [
+    "claude-haiku-4-5-20251001"
+   ],
+   "proveedores": [
+    "anthropic"
+   ],
+   "kinds": {
+    "AGENT": 1,
+    "CHAIN": 152,
+    "TOOL": 18,
+    "LLM": 16,
+    "RETRIEVER": 10,
+    "EMBEDDING": 10
+   },
+   "inicio": "2026-12-02T20:59:17.630187+00:00",
+   "fin": "2026-12-02T21:00:12.642796+00:00"
+  },
+  {
+   "trace_id": "1344885dca3c2bdded5becd4e2f1a3ad",
+   "spans": 98,
+   "raiz": [
+    "tarea.ejecucion"
+   ],
+   "job": "61d9c9c809bd48c7be9f6bd4dd517286",
+   "sesiones": [
+    "61d9c9c809bd48c7be9f6bd4dd517286"
+   ],
+   "llm_spans": 8,
+   "llm_errores": 0,
+   "tokens_prompt": 14806,
+   "tokens_completion": 1872,
+   "modelos": [
+    "claude-haiku-4-5-20251001"
+   ],
+   "proveedores": [
+    "anthropic"
+   ],
+   "kinds": {
+    "AGENT": 1,
+    "CHAIN": 86,
+    "TOOL": 3,
+    "LLM": 8
+   },
+   "inicio": "2026-12-02T20:59:17.424899+00:00",
+   "fin": "2026-12-02T20:59:39.730170+00:00"
+  }
+ ],
+ "conciliacion": {
+  "trazas": 5,
+  "llm_spans": 73,
+  "tokens_prompt": 341450,
+  "tokens_completion": 25954,
+  "worker": {
+   "llamadas_llm": 73,
+   "tokens_entrada": 341450,
+   "tokens_salida": 25954
+  },
+  "coincide": true
+ }
+}

@@ -1,0 +1,609 @@
+{
+  "ejecucion": {
+    "pid": 40752,
+    "huella_codigo": "3d0fadb926ff9789",
+    "proveedor": "anthropic",
+    "modelo": "claude-haiku-4-5"
+  },
+  "thread_id": "verif6-2",
+  "inicio_utc": "2026-12-02T14:54:56Z",
+  "recursion_limit": 24,
+  "checkpoint_recuperado": null,
+  "mensajes_recuperados": 0,
+  "aportes_recuperados": 0,
+  "reanudada": false,
+  "consulta": "Investigá el incidente INC-1060 hasta la causa y proponé los pasos a seguir, con referencias de runbooks.",
+  "pasos": [
+    {
+      "paso": 1,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 1: investigador — No hay investigación previa del incidente INC-1060. Es necesario reunir hechos, logs y fragmentos de runbooks relevantes para establecer la base de evidencia."
+        }
+      ],
+      "decision": {
+        "numero": 1,
+        "propuesta": "investigador",
+        "motivo": "No hay investigación previa del incidente INC-1060. Es necesario reunir hechos, logs y fragmentos de runbooks relevantes para establecer la base de evidencia.",
+        "instruccion": "Reúne toda la información disponible sobre el incidente INC-1060: timeline de eventos, logs de error, síntomas reportados, servicios afectados y cualquier runbook relacionado con la topología o componentes involucrados. Documenta las observaciones literales encontradas.",
+        "destino": "investigador",
+        "regla": null,
+        "causa": null
+      }
+    },
+    {
+      "paso": 2,
+      "nodo": "investigador",
+      "aportes": [
+        {
+          "agente": "investigador",
+          "accion": "investigar",
+          "estado": "ok",
+          "version": 1,
+          "resumen": "ronda 1: 6 llamada(s) (0 con error); nuevos incidentes: INC-1060; nuevos fragmentos: aks-imagepullbackoff.md#0, rollback-despliegues.md#0, azure-api-throttling.md#0, aks-readiness-probe.md#0, k8s-crashloopbackoff.md#0"
+        }
+      ],
+      "investigacion": {
+        "version": 1,
+        "llamadas": [
+          {
+            "ronda": 1,
+            "herramienta": "obtener_incidente",
+            "argumentos": {
+              "incidente_id": "INC-1060"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "MirrorMaker 2 lag replicación Kafka entre regiones",
+              "limite": 3
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "replication-latency-ms Kafka crece sostenido",
+              "limite": 2
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "MirrorMaker 2 troubleshooting retraso",
+              "limite": 2
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "Kafka lag replicación consumidor productor",
+              "limite": 3
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 1,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "events-stream servicio Kafka topología",
+              "limite": 2
+            },
+            "estado": "ok",
+            "codigo_error": null
+          }
+        ],
+        "incidentes": [
+          "INC-1060"
+        ],
+        "fragmentos": [
+          "aks-imagepullbackoff.md#0",
+          "rollback-despliegues.md#0",
+          "azure-api-throttling.md#0",
+          "aks-readiness-probe.md#0",
+          "k8s-crashloopbackoff.md#0"
+        ],
+        "pendientes": [],
+        "notas": "---\n\n## **Resumen de evidencia recopilada:**\n\n**Del incidente INC-1060:**\n- **Servicio afectado:** events-stream\n- **Entorno:** producción\n- **Severidad:** SEV3\n- **Inicio:** 2026-11-29T16:40:00Z\n- **Síntoma reportado:** El lag de MirrorMaker 2 entre las dos regiones crece de forma sostenida\n- **Evidencia observada:** `replication-latency-ms-max: 480000` en el tópico `events.orders` (8 minutos de latencia máxima)\n- **Cambios recientes:** Ninguno registrado\n- **Incidentes relacionados:** Ninguno listado\n\n**De runbooks buscados:**\nNo se encontraron fragmentos de runbooks específicos para MirrorMaker 2, lag de Kafka o replicación entre regiones. Las búsquedas devolvieron runbooks no relacionados (AKS, Kubernetes, throttling de Azure), lo que indica que **no hay evidencia de procedimientos indexados para diagnosticar o resolver problemas de replicación de Kafka en este repositorio de runbooks**.\n\n---\n\n**Nota de supervisor:** Esta es mi última llamada. Reuní toda la información disponible del incidente (timeline, servicios, síntomas y métrica de latencia), pero **no encontré runbooks específicos en el repositorio que cubran MirrorMaker 2 o troubleshooting de lag de replicación de Kafka**, por lo que no puedo documentar procedimientos de mitigación ni diagnóstico basados en la base de conocimiento."
+      }
+    },
+    {
+      "paso": 3,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 2: investigador — La investigación v1 ha recopilado 6 elementos nuevos sobre INC-1060, pero los fragmentos de runbooks presentan baja similitud (máximo 0.3513 con «replication-latency-ms»). Es necesario profundizar en logs del incidente, timestamps exactos y síntomas específicos para identificar la causa raíz antes de que el analista pueda producir un diagnóstico validable."
+        }
+      ],
+      "decision": {
+        "numero": 2,
+        "propuesta": "investigador",
+        "motivo": "La investigación v1 ha recopilado 6 elementos nuevos sobre INC-1060, pero los fragmentos de runbooks presentan baja similitud (máximo 0.3513 con «replication-latency-ms»). Es necesario profundizar en logs del incidente, timestamps exactos y síntomas específicos para identificar la causa raíz antes de que el analista pueda producir un diagnóstico validable.",
+        "instruccion": "Busca en los logs de INC-1060 mensajes de error exactos, timestamps de inicio y fin del incidente, estado de réplicas Kafka, y comportamiento de MirrorMaker 2 (lag, conexiones, transformaciones). Luego consulta runbooks con búsquedas más específicas: «Kafka lag elevado», «MirrorMaker 2 retraso replicación», «Azure throttling eventos-stream» para obtener fragmentos con similitud > 0.50 que citen pasos concretos de diagnóstico.",
+        "destino": "investigador",
+        "regla": null,
+        "causa": null
+      }
+    },
+    {
+      "paso": 4,
+      "nodo": "investigador",
+      "aportes": [
+        {
+          "agente": "investigador",
+          "accion": "investigar",
+          "estado": "ok",
+          "version": 2,
+          "resumen": "ronda 2: 7 llamada(s) (1 con error); nuevos incidentes: ninguno; nuevos fragmentos: terraform-state-lock.md#0, postgres-conexiones-agotadas.md#0, tls-certificados-expirados.md#0, incident-triage.txt#0"
+        }
+      ],
+      "investigacion": {
+        "version": 2,
+        "llamadas": [
+          {
+            "ronda": 2,
+            "herramienta": "obtener_incidente",
+            "argumentos": {
+              "incidente_id": "INC-1060"
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "Kafka lag elevado",
+              "limite": 3
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "MirrorMaker 2 retraso replicación",
+              "limite": 3
+            },
+            "estado": "sin_resultados",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "Azure throttling eventos-stream",
+              "limite": 3
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "MirrorMaker 2 lag replicación Kafka",
+              "limite": 3
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "replication-latency-ms-max tópico events.orders",
+              "limite": 3
+            },
+            "estado": "ok",
+            "codigo_error": null
+          },
+          {
+            "ronda": 2,
+            "herramienta": "buscar_runbooks",
+            "argumentos": {
+              "consulta": "lag sostenido Kafka entre regiones",
+              "limite": 3
+            },
+            "estado": "error",
+            "codigo_error": "limite"
+          }
+        ],
+        "incidentes": [
+          "INC-1060"
+        ],
+        "fragmentos": [
+          "aks-imagepullbackoff.md#0",
+          "rollback-despliegues.md#0",
+          "azure-api-throttling.md#0",
+          "aks-readiness-probe.md#0",
+          "k8s-crashloopbackoff.md#0",
+          "terraform-state-lock.md#0",
+          "postgres-conexiones-agotadas.md#0",
+          "tls-certificados-expirados.md#0",
+          "incident-triage.txt#0"
+        ],
+        "pendientes": [
+          "búsqueda sin resultados: MirrorMaker 2 retraso replicación",
+          "buscar_runbooks falló (limite)"
+        ],
+        "notas": "## Resumen de la investigación de INC-1060\n\n**Evidencia reunida:**\n\n- **INC-1060** es un retraso sostenido en la replicación de Kafka entre regiones en el servicio `events-stream` (producción, SEV3).\n- **Inicio**: 2026-11-29 16:40:00 UTC.\n- **Síntoma principal**: lag de MirrorMaker 2 crece de forma sostenida.\n- **Métrica observada**: `replication-latency-ms-max: 480000` ms (8 minutos) en el tópico `events.orders`.\n- **Sin cambios recientes registrados** ni incidentes relacionados documentados.\n\n**Fragmentos de runbooks obtenidos:**\n\n- **azure-api-throttling.md#0**: Describe throttling de HTTP 429 en Azure con síntomas, acciones inmediatas (respetar `Retry-After`, backoff exponencial, reducir concurrencia, identificar al consumidor en Activity Log) y prevención; relevancia: 0.58 de similitud con «Azure throttling eventos-stream» pero aplicable solo si la replicación está limitada por Azure RM.\n- **aks-imagepullbackoff.md#0**, **rollback-despliegues.md#0**, **tls-certificados-expirados.md#0**, **incident-triage.txt#0**: Fragmentos recuperados con baja similitud (< 0.42), no directamente relacionados con Kafka o MirrorMaker 2.\n\n**No encontrado:**\n- Runbooks específicos sobre diagnóstico de MirrorMaker 2, estados de réplicas Kafka, o recuperación de lag en replicación inter-regional.\n- Logs exactos, timestamps de fin de incidente o comportamiento histórico del lag.\n- Conexiones, transformaciones o estado actual de MirrorMaker 2 (como lag per topic, consumer lag, o rebalancing).\n\n**Nota importante**: No diagnostico ni propongo pasos de remediación. Para avanzar, se necesita consulta adicional sobre procedimientos específicos de Kafka/MirrorMaker 2 en los runbooks, o información de los logs de INC-1060 con mayor detalle (códigos de error, estado de brokers, configuración actual de `replication.factor` y `min.insync.replicas`)."
+      }
+    },
+    {
+      "paso": 5,
+      "nodo": "supervisor",
+      "aportes": [
+        {
+          "agente": "supervisor",
+          "accion": "decidir",
+          "estado": "ok",
+          "version": null,
+          "resumen": "decisión 3: cierre — La investigación ha alcanzado su límite de búsquedas en runbooks sin recuperar fragmentos con similitud relevante (máximo 0.42, todos por debajo del umbral diagnóstico). Los runbooks disponibles tratan problemas ajenos (throttling de Azure, certificados TLS, conexiones PostgreSQL) que no convergen con la causa del retraso de replicación en MirrorMaker 2 reportado en INC-1060."
+        }
+      ],
+      "decision": {
+        "numero": 3,
+        "propuesta": "cierre",
+        "motivo": "La investigación ha alcanzado su límite de búsquedas en runbooks sin recuperar fragmentos con similitud relevante (máximo 0.42, todos por debajo del umbral diagnóstico). Los runbooks disponibles tratan problemas ajenos (throttling de Azure, certificados TLS, conexiones PostgreSQL) que no convergen con la causa del retraso de replicación en MirrorMaker 2 reportado en INC-1060.",
+        "instruccion": "",
+        "destino": "cierre",
+        "regla": null,
+        "causa": null
+      }
+    },
+    {
+      "paso": 6,
+      "nodo": "cierre",
+      "aportes": [
+        {
+          "agente": "cierre",
+          "accion": "cerrar",
+          "estado": "ok",
+          "version": null,
+          "resumen": "evidencia_insuficiente (cierre_del_supervisor): el supervisor cerró la consulta sin un diagnóstico aprobado (La investigación ha alcanzado su límite de búsquedas en runbooks sin recuperar fragmentos con similitud relevante (máximo 0.42, todos por debajo del umbral diagnóstico). Los runbooks disponibles tratan problemas ajenos (throttling de Azure, certificados TLS, conexiones PostgreSQL) que no convergen con la causa del retraso de replicación en MirrorMaker 2 reportado en INC-1060.)"
+        }
+      ],
+      "resultado": {
+        "tipo": "evidencia_insuficiente",
+        "causa": "cierre_del_supervisor",
+        "motivo": "el supervisor cerró la consulta sin un diagnóstico aprobado (La investigación ha alcanzado su límite de búsquedas en runbooks sin recuperar fragmentos con similitud relevante (máximo 0.42, todos por debajo del umbral diagnóstico). Los runbooks disponibles tratan problemas ajenos (throttling de Azure, certificados TLS, conexiones PostgreSQL) que no convergen con la causa del retraso de replicación en MirrorMaker 2 reportado en INC-1060.)",
+        "fuentes": [],
+        "incidentes": [
+          "INC-1060"
+        ],
+        "investigacion_version": 2,
+        "diagnostico_version": null,
+        "seleccion_por_defecto": false
+      }
+    }
+  ],
+  "consulta_id": "c1",
+  "ruta": [
+    "supervisor",
+    "investigador",
+    "supervisor",
+    "investigador",
+    "supervisor",
+    "cierre"
+  ],
+  "eventos": [
+    {
+      "n": 1,
+      "tipo": "llm",
+      "agente": "supervisor"
+    },
+    {
+      "n": 2,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 3,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "obtener_incidente",
+      "argumentos": {
+        "incidente_id": "INC-1060"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 4,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 5,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "MirrorMaker 2 lag replicación Kafka entre regiones",
+        "limite": 3
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 6,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "replication-latency-ms Kafka crece sostenido",
+        "limite": 2
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 7,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "MirrorMaker 2 troubleshooting retraso",
+        "limite": 2
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 8,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 9,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "Kafka lag replicación consumidor productor",
+        "limite": 3
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 10,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "events-stream servicio Kafka topología",
+        "limite": 2
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 11,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 12,
+      "tipo": "llm",
+      "agente": "supervisor"
+    },
+    {
+      "n": 13,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 14,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "obtener_incidente",
+      "argumentos": {
+        "incidente_id": "INC-1060"
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 15,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "Kafka lag elevado",
+        "limite": 3
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 16,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "MirrorMaker 2 retraso replicación",
+        "limite": 3
+      },
+      "estado": "sin_resultados",
+      "codigo_error": null
+    },
+    {
+      "n": 17,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "Azure throttling eventos-stream",
+        "limite": 3
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 18,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 19,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "MirrorMaker 2 lag replicación Kafka",
+        "limite": 3
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 20,
+      "tipo": "herramienta",
+      "agente": "investigador",
+      "herramienta": "buscar_runbooks",
+      "argumentos": {
+        "consulta": "replication-latency-ms-max tópico events.orders",
+        "limite": 3
+      },
+      "estado": "ok",
+      "codigo_error": null
+    },
+    {
+      "n": 21,
+      "tipo": "llm",
+      "agente": "investigador"
+    },
+    {
+      "n": 22,
+      "tipo": "llm",
+      "agente": "supervisor"
+    }
+  ],
+  "decisiones": [
+    {
+      "numero": 1,
+      "propuesta": "investigador",
+      "motivo": "No hay investigación previa del incidente INC-1060. Es necesario reunir hechos, logs y fragmentos de runbooks relevantes para establecer la base de evidencia.",
+      "instruccion": "Reúne toda la información disponible sobre el incidente INC-1060: timeline de eventos, logs de error, síntomas reportados, servicios afectados y cualquier runbook relacionado con la topología o componentes involucrados. Documenta las observaciones literales encontradas.",
+      "destino": "investigador",
+      "regla": null,
+      "causa": null
+    },
+    {
+      "numero": 2,
+      "propuesta": "investigador",
+      "motivo": "La investigación v1 ha recopilado 6 elementos nuevos sobre INC-1060, pero los fragmentos de runbooks presentan baja similitud (máximo 0.3513 con «replication-latency-ms»). Es necesario profundizar en logs del incidente, timestamps exactos y síntomas específicos para identificar la causa raíz antes de que el analista pueda producir un diagnóstico validable.",
+      "instruccion": "Busca en los logs de INC-1060 mensajes de error exactos, timestamps de inicio y fin del incidente, estado de réplicas Kafka, y comportamiento de MirrorMaker 2 (lag, conexiones, transformaciones). Luego consulta runbooks con búsquedas más específicas: «Kafka lag elevado», «MirrorMaker 2 retraso replicación», «Azure throttling eventos-stream» para obtener fragmentos con similitud > 0.50 que citen pasos concretos de diagnóstico.",
+      "destino": "investigador",
+      "regla": null,
+      "causa": null
+    },
+    {
+      "numero": 3,
+      "propuesta": "cierre",
+      "motivo": "La investigación ha alcanzado su límite de búsquedas en runbooks sin recuperar fragmentos con similitud relevante (máximo 0.42, todos por debajo del umbral diagnóstico). Los runbooks disponibles tratan problemas ajenos (throttling de Azure, certificados TLS, conexiones PostgreSQL) que no convergen con la causa del retraso de replicación en MirrorMaker 2 reportado en INC-1060.",
+      "instruccion": "",
+      "destino": "cierre",
+      "regla": null,
+      "causa": null
+    }
+  ],
+  "contribuciones": [
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 1: investigador — No hay investigación previa del incidente INC-1060. Es necesario reunir hechos, logs y fragmentos de runbooks relevantes para establecer la base de evidencia."
+    },
+    {
+      "agente": "investigador",
+      "consulta_id": "c1",
+      "accion": "investigar",
+      "estado": "ok",
+      "version": 1,
+      "resumen": "ronda 1: 6 llamada(s) (0 con error); nuevos incidentes: INC-1060; nuevos fragmentos: aks-imagepullbackoff.md#0, rollback-despliegues.md#0, azure-api-throttling.md#0, aks-readiness-probe.md#0, k8s-crashloopbackoff.md#0"
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 2: investigador — La investigación v1 ha recopilado 6 elementos nuevos sobre INC-1060, pero los fragmentos de runbooks presentan baja similitud (máximo 0.3513 con «replication-latency-ms»). Es necesario profundizar en logs del incidente, timestamps exactos y síntomas específicos para identificar la causa raíz antes de que el analista pueda producir un diagnóstico validable."
+    },
+    {
+      "agente": "investigador",
+      "consulta_id": "c1",
+      "accion": "investigar",
+      "estado": "ok",
+      "version": 2,
+      "resumen": "ronda 2: 7 llamada(s) (1 con error); nuevos incidentes: ninguno; nuevos fragmentos: terraform-state-lock.md#0, postgres-conexiones-agotadas.md#0, tls-certificados-expirados.md#0, incident-triage.txt#0"
+    },
+    {
+      "agente": "supervisor",
+      "consulta_id": "c1",
+      "accion": "decidir",
+      "estado": "ok",
+      "version": null,
+      "resumen": "decisión 3: cierre — La investigación ha alcanzado su límite de búsquedas en runbooks sin recuperar fragmentos con similitud relevante (máximo 0.42, todos por debajo del umbral diagnóstico). Los runbooks disponibles tratan problemas ajenos (throttling de Azure, certificados TLS, conexiones PostgreSQL) que no convergen con la causa del retraso de replicación en MirrorMaker 2 reportado en INC-1060."
+    },
+    {
+      "agente": "cierre",
+      "consulta_id": "c1",
+      "accion": "cerrar",
+      "estado": "ok",
+      "version": null,
+      "resumen": "evidencia_insuficiente (cierre_del_supervisor): el supervisor cerró la consulta sin un diagnóstico aprobado (La investigación ha alcanzado su límite de búsquedas en runbooks sin recuperar fragmentos con similitud relevante (máximo 0.42, todos por debajo del umbral diagnóstico). Los runbooks disponibles tratan problemas ajenos (throttling de Azure, certificados TLS, conexiones PostgreSQL) que no convergen con la causa del retraso de replicación en MirrorMaker 2 reportado en INC-1060.)"
+    }
+  ],
+  "respuesta": "No hay evidencia suficiente para dar un diagnóstico validado de esta consulta.\n\nMotivo: el supervisor cerró la consulta sin un diagnóstico aprobado.\nEvidencia reunida: INC-1060, aks-imagepullbackoff.md#0, rollback-despliegues.md#0, azure-api-throttling.md#0, aks-readiness-probe.md#0, k8s-crashloopbackoff.md#0, terraform-state-lock.md#0, postgres-conexiones-agotadas.md#0, tls-certificados-expirados.md#0, incident-triage.txt#0. Puede consultarse, pero no alcanzó para un diagnóstico aprobado.\n\nQué falta:\n- búsqueda sin resultados: MirrorMaker 2 retraso replicación\n- buscar_runbooks falló (limite)",
+  "resultado": {
+    "tipo": "evidencia_insuficiente",
+    "causa": "cierre_del_supervisor",
+    "motivo": "el supervisor cerró la consulta sin un diagnóstico aprobado (La investigación ha alcanzado su límite de búsquedas en runbooks sin recuperar fragmentos con similitud relevante (máximo 0.42, todos por debajo del umbral diagnóstico). Los runbooks disponibles tratan problemas ajenos (throttling de Azure, certificados TLS, conexiones PostgreSQL) que no convergen con la causa del retraso de replicación en MirrorMaker 2 reportado en INC-1060.)",
+    "fuentes": [],
+    "incidentes": [
+      "INC-1060"
+    ],
+    "investigacion_version": 2,
+    "diagnostico_version": null,
+    "seleccion_por_defecto": false
+  },
+  "mensajes_en_hilo": 2,
+  "checkpoint_final": "1f1ee606-c4ec-66a0-8006-8e172f94969a",
+  "pendiente": [],
+  "llamadas_llm": 10,
+  "llamadas_por_agente": {
+    "supervisor": 3,
+    "investigador": 7
+  },
+  "tokens_entrada": 43008,
+  "tokens_salida": 2846
+}

@@ -1,0 +1,203 @@
+{
+  "descripcion": "Benchmark del corpus ampliado: preguntas para elegir los pesos de la fusión híbrida.",
+  "k": 5,
+  "granularidad": "chunk",
+  "chunking": {
+    "splitter": "RecursiveCharacterTextSplitter",
+    "tokenizer": "cl100k_base",
+    "chunk_size": 600,
+    "chunk_overlap": 80,
+    "min_tokens": 500
+  },
+  "criterio_relevancia": "Un chunk es relevante si contiene información necesaria para responder la pregunta; no alcanza con que mencione el tema o el identificador. Las etiquetas se definieron leyendo los documentos, antes de cualquier búsqueda, y no se ajustan con los resultados.",
+  "preguntas": [
+    {
+      "id": "a01",
+      "tipo": "identificador",
+      "pregunta": "ERROR 1040 (HY000): Too many connections. ¿Qué reviso?",
+      "documentos_fuente": [
+        "mysql-conexiones-agotadas.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "mysql-conexiones-agotadas.md#0",
+          "evidencia": "ERROR 1040 (HY000)"
+        }
+      ]
+    },
+    {
+      "id": "a02",
+      "tipo": "identificador",
+      "pregunta": "¿Qué rol falta si leer un secreto devuelve ForbiddenByRbac?",
+      "documentos_fuente": [
+        "keyvault-acceso-denegado.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "keyvault-acceso-denegado.md#0",
+          "evidencia": "`Key Vault Secrets User` sobre"
+        }
+      ]
+    },
+    {
+      "id": "a03",
+      "tipo": "identificador",
+      "pregunta": "AADSTS7000222 en el pipeline, ¿cómo renuevo la credencial?",
+      "documentos_fuente": [
+        "service-principal-vencido.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "service-principal-vencido.md#0",
+          "evidencia": "--append --years 1"
+        }
+      ]
+    },
+    {
+      "id": "a04",
+      "tipo": "identificador",
+      "pregunta": "terraform state push rechaza el archivo por serial y lineage",
+      "documentos_fuente": [
+        "terraform-drift-e-importacion.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "terraform-drift-e-importacion.md#1",
+          "evidencia": "Restaurar con `terraform state push`"
+        }
+      ]
+    },
+    {
+      "id": "a05",
+      "tipo": "parafrasis",
+      "pregunta": "Los usuarios guardan un dato y al volver a consultarlo ven información vieja durante un rato",
+      "documentos_fuente": [
+        "postgres-replicacion-retrasada.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "postgres-replicacion-retrasada.md#0",
+          "evidencia": "devuelven datos viejos"
+        }
+      ]
+    },
+    {
+      "id": "a06",
+      "tipo": "parafrasis",
+      "pregunta": "Las llamadas a proveedores de internet se cortan de a ratos cuando crece el tráfico, aunque los nombres se traducen bien",
+      "documentos_fuente": [
+        "snat-puertos-agotados.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "snat-puertos-agotados.md#0",
+          "evidencia": "lo que falla es abrir la conexión"
+        }
+      ]
+    },
+    {
+      "id": "a07",
+      "tipo": "parafrasis",
+      "pregunta": "Dos procesos se esperan mutuamente y el motor de datos cancela uno de ellos",
+      "documentos_fuente": [
+        "postgres-bloqueos-deadlocks.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "postgres-bloqueos-deadlocks.md#0",
+          "evidencia": "Un deadlock es un ciclo"
+        }
+      ]
+    },
+    {
+      "id": "a08",
+      "tipo": "parafrasis",
+      "pregunta": "El navegador avisa a los clientes que el sitio no es seguro porque se pasó una fecha",
+      "documentos_fuente": [
+        "tls-certificados-expirados.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "tls-certificados-expirados.md#0",
+          "evidencia": "NET::ERR_CERT_DATE_INVALID"
+        }
+      ]
+    },
+    {
+      "id": "a09",
+      "tipo": "multi_documento",
+      "pregunta": "¿En qué se diferencian los tiempos de espera ante el rechazo por exceso de solicitudes en la administración de Azure y en el almacenamiento de blobs?",
+      "documentos_fuente": [
+        "azure-api-throttling.md",
+        "storage-throttling-503.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "azure-api-throttling.md#0",
+          "evidencia": "esperar 2, 4, 8 y 16 segundos"
+        },
+        {
+          "chunk_id": "storage-throttling-503.md#0",
+          "evidencia": "3, 9 y 27 segundos"
+        }
+      ]
+    },
+    {
+      "id": "a10",
+      "tipo": "multi_documento",
+      "pregunta": "El agente de CI se cortó en medio de un cambio. ¿Cómo libero una release de Helm bloqueada y cómo un estado de Terraform bloqueado?",
+      "documentos_fuente": [
+        "helm-operacion-en-curso.md",
+        "terraform-state-lock.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "helm-operacion-en-curso.md#0",
+          "evidencia": "helm rollback <release> <revision-deployed>"
+        },
+        {
+          "chunk_id": "terraform-state-lock.md#0",
+          "evidencia": "terraform force-unlock <LOCK_ID>"
+        }
+      ]
+    },
+    {
+      "id": "a11",
+      "tipo": "multi_documento",
+      "pregunta": "Pods nuevos en Pending por el taint disk-pressure: ¿cómo lo confirmo y cómo libero espacio en el nodo?",
+      "documentos_fuente": [
+        "pods-pending-scheduling.md",
+        "nodo-disk-pressure.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "pods-pending-scheduling.md#0",
+          "evidencia": "node.kubernetes.io/disk-pressure"
+        },
+        {
+          "chunk_id": "nodo-disk-pressure.md#0",
+          "evidencia": "crictl rmi --prune"
+        }
+      ]
+    },
+    {
+      "id": "a12",
+      "tipo": "multi_documento",
+      "pregunta": "manifest unknown al descargar una imagen: ¿qué reviso si el tag nunca se publicó y qué hago si lo borró la limpieza automática?",
+      "documentos_fuente": [
+        "aks-imagepullbackoff.md",
+        "acr-limite-y-retencion.md"
+      ],
+      "relevantes": [
+        {
+          "chunk_id": "aks-imagepullbackoff.md#0",
+          "evidencia": "El tag no existe en el registro"
+        },
+        {
+          "chunk_id": "acr-limite-y-retencion.md#0",
+          "evidencia": "az acr manifest restore"
+        }
+      ]
+    }
+  ]
+}

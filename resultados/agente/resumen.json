@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "modelos": [
+    "claude-haiku-4-5"
+  ],
+  "huellas_codigo": {
+    "a_multipaso": "6adc0f6fa603d163",
+    "b_reinicio": "6adc0f6fa603d163",
+    "c_aislamiento": "6adc0f6fa603d163",
+    "d_inexistente": "6adc0f6fa603d163",
+    "e_sin_evidencia": "6adc0f6fa603d163"
+  },
+  "llamadas_llm": 11,
+  "tokens_entrada": 39074,
+  "tokens_salida": 1755,
+  "costo_estimado_usd": 0.0478,
+  "casos": {
+    "a_multipaso": {
+      "ok": true,
+      "aserciones": {
+        "empieza_por_el_incidente": true,
+        "inc_1038_se_pide_despues_de_observarlo": true,
+        "busca_runbooks_despues_de_observar": true,
+        "una_herramienta_invocada_dos_veces": true,
+        "sin_llamadas_repetidas": true,
+        "ciclo_al_menos_dos_veces": true,
+        "respuesta_fundamentada": true,
+        "cita_el_runbook_de_la_causa": true,
+        "contiene_el_rol_del_runbook": true,
+        "comandos_en_las_fuentes": true,
+        "hechos_literales_y_pasos_citados": true,
+        "citas_literales": true,
+        "no_afirma_cambios_no_observados": true,
+        "declara_limitaciones": true
+      }
+    },
+    "b_reinicio": {
+      "ok": true,
+      "aserciones": {
+        "otro_proceso": true,
+        "retoma_el_checkpoint_de_a": true,
+        "recupera_todos_los_mensajes": true,
+        "recuerda_incidente_y_servicio": true,
+        "sin_herramientas": true
+      }
+    },
+    "c_aislamiento": {
+      "ok": true,
+      "aserciones": {
+        "sin_historial": true,
+        "no_conoce_la_otra_conversacion": true,
+        "respuesta_directa": true
+      }
+    },
+    "d_inexistente": {
+      "ok": true,
+      "aserciones": {
+        "consulto_la_herramienta": true,
+        "informa_o_pide_aclaracion": true,
+        "sin_fuentes": true
+      }
+    },
+    "e_sin_evidencia": {
+      "ok": true,
+      "aserciones": {
+        "busco_en_los_runbooks": true,
+        "abstencion_exacta": true,
+        "sin_fuentes": true
+      }
+    }
+  }
+}

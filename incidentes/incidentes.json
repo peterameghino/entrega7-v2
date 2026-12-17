@@ -1,0 +1,86 @@
+[
+  {
+    "id": "INC-1042",
+    "titulo": "checkout-api sin réplicas listas",
+    "servicio": "checkout-api",
+    "entorno": "produccion",
+    "severidad": "SEV1",
+    "estado": "abierto",
+    "inicio_utc": "2026-11-28T14:05:00Z",
+    "sintomas": [
+      "Las 3 réplicas de checkout-api están en Running pero READY 0/1",
+      "El Ingress responde 503 a los clientes"
+    ],
+    "evidencia": [
+      "kubectl describe pod: Readiness probe failed: HTTP probe failed with statuscode: 503",
+      "Log de la aplicación: /health/ready devuelve 503 porque la dependencia config-sync no está disponible"
+    ],
+    "cambios_recientes": ["Sin despliegues de checkout-api en las últimas 72 horas"],
+    "incidentes_relacionados": ["INC-1038"],
+    "datos_faltantes": []
+  },
+  {
+    "id": "INC-1038",
+    "titulo": "config-sync no puede leer sus secretos",
+    "servicio": "config-sync",
+    "entorno": "produccion",
+    "severidad": "SEV2",
+    "estado": "abierto",
+    "inicio_utc": "2026-11-28T13:58:00Z",
+    "sintomas": ["config-sync no completa el arranque y sus consumidores quedan sin configuración"],
+    "evidencia": [
+      "az keyvault secret show: 403 Forbidden, code ForbiddenByRbac",
+      "La identidad administrada de config-sync tiene solo el rol Reader sobre el vault kv-checkout-demo"
+    ],
+    "cambios_recientes": [
+      "2026-11-28 13:50 UTC: el vault kv-checkout-demo pasó de access policies al modelo de permisos RBAC"
+    ],
+    "incidentes_relacionados": ["INC-1042"],
+    "datos_faltantes": []
+  },
+  {
+    "id": "INC-1051",
+    "titulo": "orders-api no puede abrir conexiones a PostgreSQL",
+    "servicio": "orders-api",
+    "entorno": "produccion",
+    "severidad": "SEV2",
+    "estado": "abierto",
+    "inicio_utc": "2026-11-29T09:20:00Z",
+    "sintomas": ["Errores al conectarse a la base de datos desde todas las réplicas de orders-api"],
+    "evidencia": [
+      "FATAL: sorry, too many clients already",
+      "pg_stat_activity: 180 conexiones de orders-api en estado idle in transaction"
+    ],
+    "cambios_recientes": ["2026-11-29 09:10 UTC: orders-api escaló de 4 a 12 réplicas, con un pool de 20 por réplica"],
+    "incidentes_relacionados": [],
+    "datos_faltantes": []
+  },
+  {
+    "id": "INC-1060",
+    "titulo": "Retraso en la replicación de Kafka entre regiones",
+    "servicio": "events-stream",
+    "entorno": "produccion",
+    "severidad": "SEV3",
+    "estado": "abierto",
+    "inicio_utc": "2026-11-29T16:40:00Z",
+    "sintomas": ["El lag de MirrorMaker 2 entre las dos regiones crece de forma sostenida"],
+    "evidencia": ["replication-latency-ms-max: 480000 en el tópico events.orders"],
+    "cambios_recientes": [],
+    "incidentes_relacionados": [],
+    "datos_faltantes": []
+  },
+  {
+    "id": "INC-1063",
+    "titulo": "Errores intermitentes informados por soporte",
+    "servicio": "sin identificar",
+    "entorno": "produccion",
+    "severidad": "SEV3",
+    "estado": "abierto",
+    "inicio_utc": "2026-11-30T11:15:00Z",
+    "sintomas": ["Soporte informa que algunos clientes ven errores al guardar cambios"],
+    "evidencia": [],
+    "cambios_recientes": [],
+    "incidentes_relacionados": [],
+    "datos_faltantes": ["servicio afectado", "mensaje o código de error", "hora exacta de una solicitud fallida"]
+  }
+]
